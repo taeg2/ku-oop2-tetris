@@ -9,10 +9,13 @@ static const char* NAMES[AlbumScreen::STAGES][AlbumScreen::SLOTS] = { { "THE LAK
 static const char* MEMORIES[AlbumScreen::STAGES][AlbumScreen::SLOTS] = { { "THE BOAT", "FISH SOUP", "BUCKET", "GOODNIGHT" }, { "NOTEBOOK", "THE BALL", "GRAD CAP", "JOB ID" }, { "PAYCHECK", "OUR RINGS", "HER DRAWING", "FAMILY" } };
 const char* AlbumScreen::roundName(int slot) { return NAMES[slot / SLOTS][slot % SLOTS]; }
 const char* AlbumScreen::memoryName(int slot) { return MEMORIES[slot / SLOTS][slot % SLOTS]; }
-void AlbumScreen::open(int cleared, int t) {
+void AlbumScreen::open(const vector<bool>& remembered, int cleared, int t) {
     open_ = true; openT_ = t; detail_ = false;
-    newSlot_ = -1;
-    if (cleared >= 0 && cleared < SLOTS) { newSlot_ = done_[stage_][cleared] ? -1 : cleared; done_[stage_][cleared] = true; }
+    for (int s = 0; s < STAGES; ++s) for (int k = 0; k < SLOTS; ++k) {
+        size_t slot = static_cast<size_t>(s * SLOTS + k);
+        done_[s][k] = slot < remembered.size() && remembered[slot];
+    }
+    newSlot_ = cleared >= 0 && cleared < SLOTS ? cleared : -1;
     unlocked_ = 0;
     while (unlocked_ < SLOTS - 1 && done_[stage_][unlocked_]) ++unlocked_;
     sel_ = unlocked_;
@@ -259,7 +262,7 @@ void AlbumScreen::drawDetail(Frame& f, int t, const Frame* preview) const {
     const char* label[2] = { "CANCEL", "PLAY" };
     for (int b = 0; b < 2; ++b) {
         int bx = b == 0 ? px : px + PW - 84, by = 236;
-        bool focus = focus_ == b, dim = b == 1 && !open;
+        bool focus = focus_ == b, dim = b == 1 && (!open || done);  // 이미 깬 칸은 다시 할 수 없다
         uint8_t face = dim ? C(150, 140, 130) : (focus ? C(250, 220, 120) : C(214, 160, 96)), edge = focus ? C(255, 244, 200) : C(240, 196, 130);
         f.rect(bx + 2, by + 2, 84, 22, C(10, 6, 8));
         f.rect(bx, by, 84, 22, ol); f.rect(bx + 1, by + 1, 82, 20, face); f.hline(bx + 1, bx + 82, by + 1, edge); f.hline(bx + 1, bx + 82, by + 20, C(160, 108, 62));

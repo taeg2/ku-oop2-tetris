@@ -11,7 +11,4 @@ public:
 
     int right() const { return x + width; }
     int bottom() const { return y + height; }
-    bool contains(Point p) const {
-        return p.x >= x && p.x < right() && p.y >= y && p.y < bottom();
-    }
 };

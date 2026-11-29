@@ -50,6 +50,13 @@ void StoryArt::beginStage(int stageIndex) {
     m_roundEndPending = false;
 }
 
+int StoryArt::currentSlot() const {
+    if (m_stageIndex < 0 || m_roundInStage >= kRoundsPerStage) {
+        return -1;
+    }
+    return m_stageIndex * kRoundsPerStage + m_roundInStage;
+}
+
 void StoryArt::clearRoundEnd() {
     m_roundEndPending = false;
 }

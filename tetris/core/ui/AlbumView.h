@@ -17,7 +17,7 @@ public:
     inline static const int kScale = 2;
     inline static const int kFrameMs = 100;
     explicit AlbumView(Point origin);
-    void open(int stage, int clearedRound);  // clearedRound: 방금 깬 라운드 번호, 처음 열 때는 -1
+    void open(int stage, const vector<bool>& remembered, int clearedRound);  // remembered: 12칸 진행, clearedRound: 방금 깬 칸(0~3), 처음 열 때는 -1
     void handle(Command command);
     void update(int dtMs) override;
     void draw(Console& console) const override;

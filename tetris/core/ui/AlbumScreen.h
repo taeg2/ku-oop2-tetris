@@ -1,13 +1,15 @@
 #pragma once
 #include "ui/PixelArt.h"
 #include <algorithm>
+#include <vector>
 using namespace std;
 
-// 앨범 그림과 상태 (책, 걸린 사진, 상세 보기, 페이지 넘김). 입력 연결은 AlbumView가 한다
+// 앨범 그림과 화면 상태 (책, 걸린 사진, 상세 보기, 페이지 넘김). 입력 연결은 AlbumView가 한다
+// 어느 칸을 깼는지는 게임 진행(StoryArt::remembered)을 받아서 그린다
 class AlbumScreen {
 public:
     static const int SLOTS = 4, STAGES = 3, FLIP_END = 64;
-    void open(int cleared, int t);
+    void open(const vector<bool>& remembered, int cleared, int t);  // remembered: 12칸 (stage * 4 + 칸)
     bool isOpen() const { return open_; }
     void close() { open_ = false; }
     int selected() const { return sel_; }
@@ -17,7 +19,7 @@ public:
     void closeDetail() { detail_ = false; }
     void up() { focus_ = 0; }
     void down() { focus_ = 1; }
-    bool playChosen() const { return detail_ && focus_ == 1 && sel_ <= unlocked_; }
+    bool playChosen() const { return detail_ && focus_ == 1 && sel_ == unlocked_ && !done_[stage_][sel_]; }  // 라운드는 순서대로만 한다
     void setStage(int s) { stage_ = s; }
     int stage() const { return stage_; }
     bool stageComplete() const { for (int s = 0; s < SLOTS; ++s) if (!done_[stage_][s]) return false; return true; }

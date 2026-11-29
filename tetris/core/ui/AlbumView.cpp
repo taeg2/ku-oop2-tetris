@@ -28,9 +28,9 @@ AlbumView::AlbumView(Point origin) : View(origin) {
     m_previews.push_back(make_unique<NurseryRound>());
     m_previews.push_back(make_unique<FadingRound>());
 }
-void AlbumView::open(int stage, int clearedRound) {
+void AlbumView::open(int stage, const vector<bool>& remembered, int clearedRound) {
     m_album.setStage(stage);
-    m_album.open(clearedRound, m_t);
+    m_album.open(remembered, clearedRound, m_t);
     m_pick = -1;
     m_stageFinished = false;
 }

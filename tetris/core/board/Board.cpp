@@ -60,9 +60,9 @@ void Board::lock(const Tetromino& piece) {
             continue;  // 보드 밖 칸은 버린다 (canLock()으로 먼저 확인할 것)
         }
         if (piece.hasPill() && piece.pillCellIndex() == i) {
-            at(p).fill(piece.color(), piece.pill());
+            at(p).fill(piece.type(), piece.pill());
         } else {
-            at(p).fill(piece.color());
+            at(p).fill(piece.type());
         }
     }
 }

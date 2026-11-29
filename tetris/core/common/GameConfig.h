@@ -13,7 +13,6 @@ const int kMaxFrameDeltaMs = 100;
 const int kLinesPerPiece = 3;
 const int kPhotoPieces = 4;
 const int kBossAppearPieces = 2;
-const int kStageCount = 3;
 
 // 낙하 속도: 간격 = 시작 간격 x kSpeedUpFactor^단계 (조각 하나마다 1단계)
 const double kSpeedUpFactor = 0.8;

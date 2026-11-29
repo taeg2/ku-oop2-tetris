@@ -31,10 +31,3 @@ void BlackoutGimmick::onDeactivate(PlayContext& ctx) {
     m_activeLeftMs = 0;
     ctx.board.setHidden(false);
 }
-
-string BlackoutGimmick::statusText() const {
-    if (m_activeLeftMs > 0) {
-        return "안개 걷힘까지 " + to_string(secondsLeft(m_activeLeftMs)) + "초";
-    }
-    return "다음 안개까지 " + to_string(secondsLeft(remainingMs())) + "초";
-}

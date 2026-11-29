@@ -14,11 +14,10 @@ protected:
     virtual void trigger(PlayContext& ctx) = 0;
     virtual void onWarning(PlayContext& ctx);       // 발동 warningMs 전에 한 번
     virtual void onUpdate(PlayContext& ctx, int dtMs);  // 매 프레임
-    int remainingMs() const { return m_intervalMs - m_elapsedMs; }
-    bool isWarning() const { return m_warned; }
-    static int secondsLeft(int ms) { return (ms + 999) / 1000; }
 
 private:
+    int remainingMs() const { return m_intervalMs - m_elapsedMs; }
+
     int m_intervalMs;
     int m_warningMs;
     int m_elapsedMs = 0;

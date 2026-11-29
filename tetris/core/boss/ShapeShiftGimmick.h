@@ -12,7 +12,6 @@ public:
     ShapeShiftGimmick(int intervalMs, int warningMs);
 
     void onPieceSpawn(PlayContext& ctx) override;
-    string statusText() const override;
 
 protected:
     void trigger(PlayContext& ctx) override;

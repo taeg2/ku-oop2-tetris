@@ -39,6 +39,7 @@ public:
 
     bool roundEndPending() const { return m_roundEndPending; }
     int lastClearedRound() const { return m_lastCleared; }  // 이 스테이지에서 방금 끝낸 칸 (0~3)
+    int currentSlot() const;  // 지금 하는 칸 (stage * 4 + 칸, 0~11). 스테이지 밖이거나 다 끝냈으면 -1
     const vector<bool>& remembered() const { return m_remembered; }
 
     StageArtView& stageArt() { return *m_stageArt; }

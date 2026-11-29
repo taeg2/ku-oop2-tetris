@@ -27,4 +27,9 @@ public:
     virtual int pillCount(int kind) const = 0;
     virtual bool hidden(int x, int y) const = 0;
     virtual bool marked(int x, int y) const = 0;
+    // 로직이 정한 진행과 보스 상태. 그림은 이 값을 따라가기만 하고 직접 세지 않는다
+    virtual int linesToNextPiece() const = 0;  // PhotoProgress: 다음 사진 조각까지 남은 줄
+    virtual bool photoComplete() const = 0;    // PhotoProgress: 사진 4조각 완성
+    virtual bool bossActive() const = 0;       // Boss::isActive()
+    virtual int slowLeftMs() const = 0;        // 파란 약 감속이 남은 시간 (0이면 감속 아님)
 };

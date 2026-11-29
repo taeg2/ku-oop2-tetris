@@ -23,6 +23,10 @@ public:
     int pillCount(int kind) const override;
     bool hidden(int x, int y) const override;
     bool marked(int x, int y) const override;
+    int linesToNextPiece() const override;
+    bool photoComplete() const override;
+    bool bossActive() const override;
+    int slowLeftMs() const override;
     static int toArtType(TetrominoType type);
     static Cells shapeOf(int type);
     static TetrominoType fromArtType(int type);

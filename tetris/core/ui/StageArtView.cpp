@@ -35,11 +35,13 @@ void StageArtView::update(int dtMs) {
         m_accMs -= kFrameMs;
         ++m_t;
         if (m_state.clearing()) { if (m_flashT < 0) m_flashT = m_t; } else m_flashT = -1;
+        int lines = linesInRound();
+        if (lines != m_seenLines) { m_seenLines = lines; applyProgress(lines); }
         round().update(m_state, m_t);
         if (m_advance && round().endingDone()) {
             m_advance = false;
-            // PhotoProgress처럼 남은 줄은 다음 라운드로 넘긴다. 0으로 버리면 다음 라운드 그림이 목표에 못 미쳐 끝 연출이 안 끝난다.
-            m_lines = max(0, m_lines - m_linesPerRound); m_visual = 0;
+            m_visual = 0;  // 남은 줄은 PhotoProgress가 들고 있고, 다음 줄 삭제 때 새 라운드 그림에 반영된다
+            m_seenLines = linesInRound();
             if (m_round + 1 < static_cast<int>(m_rounds.size())) ++m_round;
             round().reset();
         }
@@ -47,17 +49,25 @@ void StageArtView::update(int dtMs) {
 }
 void StageArtView::onEvent(const GameEvent& event) {
     if (event.type == GameEvent::Type::LinesCleared) {
-        m_lines += event.value;
-        // 실제 줄 수를 그림 진행 칸 수(goal)로 비율 환산한다. 예: 3줄로 끝나는 라운드도 그림은 10칸 진행
-        int goal = round().goal(), visual = min(goal, (m_lines * goal + m_linesPerRound - 1) / m_linesPerRound);
-        if (visual <= m_visual) return;
-        vector<int> rows;
-        for (int i = 0; i < visual - m_visual; ++i) rows.push_back(min(PlayStateReader::kRows - 1, event.row + i % max(1, event.value)));
-        m_visual = visual;
-        round().onLinesCleared(rows, m_visual, m_t);
+        // PhotoProgress는 줄 삭제 연출이 끝난 뒤에 줄을 더한다. 그림은 update()에서 진행이 바뀐 것을 보고 따라간다
+        m_clearRow = event.row; m_clearCount = max(1, event.value);
     } else if (event.type == GameEvent::Type::PieceFilled) {
         m_advance = true;  // 끝 연출이 끝나면 update()에서 다음 라운드로 넘긴다
     }
+}
+int StageArtView::linesInRound() const {
+    if (m_advance) return m_linesPerRound;      // 이 라운드의 사진 조각은 이미 채워졌다
+    if (m_state.photoComplete()) return 0;      // 사진이 다 찼고 다음 스테이지는 아직 시작 전
+    return max(0, m_linesPerRound - m_state.linesToNextPiece());
+}
+void StageArtView::applyProgress(int lines) {
+    // 실제 줄 수를 그림 진행 칸 수(goal)로 비율 환산한다. 예: 3줄로 끝나는 라운드도 그림은 10칸 진행
+    int goal = round().goal(), visual = min(goal, (lines * goal + m_linesPerRound - 1) / m_linesPerRound);
+    if (visual <= m_visual) return;
+    vector<int> rows;
+    for (int i = 0; i < visual - m_visual; ++i) rows.push_back(min(PlayStateReader::kRows - 1, m_clearRow + i % m_clearCount));
+    m_visual = visual;
+    round().onLinesCleared(rows, m_visual, m_t);
 }
 bool StageArtView::wantsPause() const { return m_advance || !round().playing(m_t); }
 void StageArtView::render() const {

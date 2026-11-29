@@ -47,7 +47,20 @@ This document lists **what ui has ready** and **what each owner still has to do*
 | Beach | 10 | Uni | 12 | Nursery | 10 |
 | Bedroom (boss) | 20 | Interview (boss) | 20 | Today (boss) | 25 (part 1: 10 + part 2: 15) |
 
-`StageArtView` scales the real number of cleared lines to these steps. If the real line counts match this table, the art moves exactly one step per line.
+These are **art steps**, not rules. `StageArtView` reads the real progress from the logic (`PhotoProgress::linesUntilNextPiece()`, `isComplete()`) and scales it to these steps; it never counts lines itself. Right now every round really ends after `config::kLinesPerPiece` (3) lines. If the logic's per-round line counts are changed to match this table, the art moves exactly one step per line with no ui change.
+
+### What the art reads from the logic
+
+| Shown on screen | Logic value (through `PlayStateReader`) |
+|---|---|
+| Round progress and the round switch | `PhotoProgress::linesUntilNextPiece()`, `isComplete()`, the `PieceFilled` event |
+| Boss staging (Bedroom eye -> closet -> chest) | `Boss::isActive()` |
+| Fog and erase warnings on the board | `Board::isHidden()`, `Board::isMarked()` |
+| Pill panel, pill counts | `Inventory::count()` |
+| Blue-pill slowdown (blinking blue box + timer bar) | `SpeedController::slowLeftMs()` |
+| Album and Memory Book cleared slots | `StoryArt::remembered()` |
+
+Story events with no rule behind them (Today's bills, deadline, "years go by", wallet) are art only and do not touch the board or the speed.
 
 ### How to use
 
@@ -58,7 +71,7 @@ prologue.handle(command); prologue.update(dtMs); prologue.draw(console);
 if (prologue.finished()) { /* open the album */ }
 
 // Album
-album.open(stage, clearedRound); // first time: clearedRound = -1
+album.open(stage, clearedRound, remembered); // first time: clearedRound = -1, remembered = StoryArt::remembered()
 if (album.hasPick()) { int round = album.takePick(); }   // stage * 4 + slot
 if (album.stageFinished()) { /* next house scene or the ending */ }
 
@@ -87,42 +100,32 @@ if (ending.finished()) { /* game over */ }
 
 ## 3. What each teammate must do
 
-### D. Joeunseo (scenes, flow, integration) — `flow/*`, `common/GameConfig.h`
+Updated for the 2026-11-29 cleanup list (items 1-1 to 1-6, 2-1 to 2-3). B's own items are done on the ui side; these are the parts in other areas.
 
-The scenes in `flow/` do not use the ui Views yet. Connect them like this so the art shows up in the game.
+### D. Joeunseo (scenes, flow, integration) — `flow/*`, `tests/*`
 
-1. `PrologueScene` -> use `PrologueView`. The game starts with `start(0)` (the old-man opening is already inside it; there is no separate opening to connect).
-2. `AlbumScene` -> use `AlbumView`. Pass the round picked with `takePick()` to the play scene.
-3. `PlayScene` -> use `StageArtView`. Subscribe it with `session.subscribe(art)` and stop the falling block while `wantsPause()` is true.
-4. When a stage ends (`album.stageFinished()`), open `PrologueView.start(1)`; after Stage 2, open `start(2)`.
-5. After the Stage 3 album, show `EndingView` instead of the current text ending (`EndingScene`).
-6. Set the per-round line counts in `GameConfig.h` to match the table in section 2 (right now every round uses `kLinesPerPiece = 3`).
-7. Menu: in `PlayScene`'s `Paused` phase, show `MenuView` instead of the current pause text and act on `choice()` (see the example in section 2). Esc on the menu means RESUME.
-8. Settings: keep one `soundOn` value for the whole game. When `SettingsView` closes, swap the sound player between `BeepSoundPlayer` and `MuteSoundPlayer` (both already exist; the concrete objects are made in `main.cpp`).
-9. Memory Book: keep which of the 12 rounds are cleared for the whole run (the album already tracks the same thing) and pass it to `MemoryBookView::open()` together with the round being played.
+1. (1-5) `AlbumScene`: open the album with `album().open(stage, clearedRound, story.remembered())`. After this, B deletes the old two-argument `open()` and `AlbumScreen` stops tracking cleared slots itself.
+2. (Memory Book) `PlayScene::handleMenu()`: pass the real slot being played (`stage * 4 + round`) to `book().open()` instead of `-1`. The overflow was a palette bug inside `MemoryBookView` and is fixed.
+3. (2-1) Delete `tests/` and the two `.gitignore` lines. After that, B moves every View's `render()` to `private`.
+4. (1-3) Nothing to do: the fake L/R swap was removed from the art, so `StageSession::handle()` does not need to swap input.
+5. (2-2) `StoryArt::hasSession()` is only used by the test.
 
-### C. Taegyeong Lee (stages, growth, bosses) — `stage/*`, `boss/*`, `medicine/*`
+### C. Taegyeong Lee (stages, growth, bosses) — `stage/*`, `boss/*`, `medicine/*`, `play/SpeedController.*`
 
-The art acts as if the rules below exist, but **the real board does not change yet**. These rules need to be made.
-
-1. **Bosses appear only in round 4 of each stage**: Bedroom (Stage 1), Interview (Stage 2), Today (Stage 3). Register them in `StageCatalog` that way.
-2. Interview (Stage 2 boss): odd-shaped blocks (`ShapeShiftGimmick`), ending with the screen turning white.
-3. Today (Stage 3 boss), part 1, busy adult life (10 lines):
-   - Lines 2, 5, 8: **Bills** — clear the bottom 2 rows with no points; the rows above drop down (`Board::clearRow()` twice).
-   - Lines 1, 7, 10: **Faster** — blocks fall faster (`SpeedController`). Shredded paper piles up as 1x1 blocks; right now this is only drawn, so pieces pass through it. To make them real 1x1 blocks, use a single-cell function from A.
-   - Line 4: **Deadline**; lines 3, 6, 9: **Years go by** (art only, no rule).
-4. Today, part 2, old man (15 lines):
-   - From line 4: **Forgetting** — stacked blocks disappear one by one and never come back (`Board::setHidden`, `ForgetGimmick`). Right now ui only hides them in the picture.
-   - Line 8: **Blur** (no rule needed if the art is enough).
-   - Line 12: **Static** — the board looks frozen but the block keeps falling (handled by the art, no rule).
-5. Pills: connect the pill counter in the art (`Stage2UI::pills`) to the counts in `Inventory`.
+1. (2-2) **Keep**, the ui reads them now: `PhotoProgress::linesUntilNextPiece()`, `PhotoProgress::isComplete()`, `Boss::isActive()`, `SpeedController::slowLeftMs()`.
+   Still unused by the ui: `PhotoProgress::pieces()`, `PhotoProgress::isHalf()`, `SpeedController::isSlowed()`.
+2. (1-6) Not shown on screen, can be deleted: `Boss::name()`, `symptom()`, `entranceLine()`, `statusText()` and `StageConfig::title`, `period`, `blockTheme`. They are Korean text, and the round art uses an ASCII pixel font with no place for them.
+3. (1-1) Line table: either choice works. Keep 3 lines per round (nothing to do), or put the table above into the logic as per-round goals (the art then moves one step per line).
+4. (1-2) Boss timing: either choice works. The art follows `Boss::isActive()`, so moving the boss to round 4 only needs the `StageCatalog`/`Boss` change.
+5. (1-4) Today's events are now art only (the fake shredded paper on the board and the "FASTER!" banner are gone). No new gimmick is needed unless the team wants real ones.
+6. (1-5) `stage/Album` and `PhotoArt` are not read by the ui. Round and memory names still live in `AlbumScreen`; move them to `StageCatalog` only if the team decides to.
 
 ### A. Hanbi Lim (Tetris core) — `block/*`, `board/*`
 
-1. (Only if C makes the 1x1 paper blocks real) `Board` needs a function that places a single cell, e.g. `void addCell(Point pos, TetrominoType type)`.
-2. Otherwise, ui needs no changes in the core.
+1. Nothing for the ui. `Board::addCell` is no longer needed (the paper blocks were removed).
+2. (2-2) `Tetromino::rotation()` is only used by the test.
 
 ### Everyone — shared files
 
-1. Add the new classes to `docs/class_diagram.drawio` (in the `ui` group): the rounds `ClassroomRound`, `SoccerRound`, `UniRound`, `InterviewRound`, `OfficeRound`, `WeddingRound`, `NurseryRound`, `FadingRound` (inheriting `RoundScene`), and the views `EndingView`, `MenuView`, `SettingsView`, `MemoryBookView` (inheriting `View`), plus `LivingRoom`.
-2. It is a shared file, so open a PR and get everyone's approval.
+1. `docs/class_diagram.drawio`: `PlayStateReader` gained `linesToNextPiece()`, `photoComplete()`, `bossActive()`, `slowLeftMs()`; `BedroomRound::swapLeftRight()` and the `specialEvent()` functions are gone; `AlbumView`/`AlbumScreen` have the new `open(..., remembered)`.
+2. (2-1) `README.md` test section and the `CLAUDE.md` check line must change when `tests/` is deleted.

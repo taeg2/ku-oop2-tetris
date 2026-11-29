@@ -22,15 +22,15 @@ protected:
     void drawEffects(Frame& f, const PlayStateReader& g, int t) override;
     void drawBoardOverlay(Frame& f, const PlayStateReader& g, int t) override { if (officeBoard(t)) RoundScene::drawBoardOverlay(f, g, t); }
 private:
-    static const int PART1 = 10, POP = 20, FAST = 20, LATER = 50, THINK = 30, EV = 26;
+    static const int PART1 = 10, POP = 20, LATER = 50, THINK = 30, EV = 26;
     enum Event { NONE, FASTER, BILLS, YEARS, DEADLINE, OVERTIME, BLUR, STATIC };
     static const int WALK_IN = 30, OFFER = 46, DRINK = 62, PHOTO = 70, BLACK = 96, TALK1 = 104, TALK2 = 130, TALK3 = 156, END = 196;
     deque<int> queue_;
-    int cur_ = 0, curT_ = -1, last_ = 0, endT_ = -1, lines_ = 0, shown_ = 0, laterT_ = -1, fastT_ = -100, money_ = 5000, evT_ = -100;
+    int cur_ = 0, curT_ = -1, last_ = 0, endT_ = -1, lines_ = 0, shown_ = 0, laterT_ = -1, money_ = 5000, evT_ = -100;
     Event ev_ = NONE;
     enum Act { WANDER, ALERT, RUN, WORK, PHONE };
     Act act_ = WANDER;
-    int actT_ = 0, px_ = 330, target_ = 384, wanderTo_ = 372, shred_[10] = {};
+    int actT_ = 0, px_ = 330, target_ = 384, wanderTo_ = 372;
     bool faceL_ = false;
     void stepBusy(int t);
     void start(int t);
@@ -40,7 +40,6 @@ private:
     bool officeBoard(int t) const { return (laterT_ >= 0 && t - laterT_ >= 0 && t - laterT_ < LATER / 2) || !old(t); }
     bool old(int t) const { return shown_ > PART1 || (laterT_ >= 0 && t - laterT_ >= LATER / 2); }
     float drain(int t) const;
-    int fade(int t) const;
     static Event eventFor(int line);
     int dur() const { return ev_ == BLUR || ev_ == STATIC ? 44 : EV; }
     bool on(Event k, int t) const { return ev_ == k && t - evT_ >= 0 && t - evT_ < dur(); }

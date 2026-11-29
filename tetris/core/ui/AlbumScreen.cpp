@@ -14,7 +14,19 @@ void AlbumScreen::open(int cleared, int t) {
     newSlot_ = -1;
     if (cleared >= 0 && cleared < SLOTS) { newSlot_ = done_[stage_][cleared] ? -1 : cleared; done_[stage_][cleared] = true; }
     unlocked_ = 0;
-    while (unlocked_ < available(stage_) - 1 && done_[stage_][unlocked_]) ++unlocked_;
+    while (unlocked_ < SLOTS - 1 && done_[stage_][unlocked_]) ++unlocked_;
+    sel_ = unlocked_;
+}
+void AlbumScreen::open(int cleared, int t, const vector<bool>& remembered) {
+    // 깬 칸은 로직 쪽(StoryArt::remembered) 값을 그대로 그린다. 앨범이 따로 세지 않는다
+    for (int s = 0; s < STAGES; ++s) for (int k = 0; k < SLOTS; ++k) {
+        size_t i = static_cast<size_t>(s * SLOTS + k);
+        done_[s][k] = i < remembered.size() && remembered[i];
+    }
+    open_ = true; openT_ = t; detail_ = false;
+    newSlot_ = cleared >= 0 && cleared < SLOTS ? cleared : -1;
+    unlocked_ = 0;
+    while (unlocked_ < SLOTS - 1 && done_[stage_][unlocked_]) ++unlocked_;
     sel_ = unlocked_;
 }
 void AlbumScreen::drawIcon(Frame& f, int slot, int cx, int cy) {

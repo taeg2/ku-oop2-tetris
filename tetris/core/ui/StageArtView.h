@@ -21,15 +21,18 @@ public:
     void draw(Console& console) const override;
     void onEvent(const GameEvent& event) override;
     bool wantsPause() const;  // 줄 삭제 연출이나 라운드 끝 연출 중이면 true
-    int frameCount() const { return m_t; }
     const Frame& frame() const { return m_frame; }
     void render() const;
 private:
     RoundScene& round() const { return *m_rounds[static_cast<size_t>(m_round)]; }
+    int linesInRound() const;  // 지금 라운드(사진 조각)에 채운 실제 줄 수. PhotoProgress에서 읽는다
+    void applyProgress(int lines);
     SessionPlayState m_state;
     vector<unique_ptr<RoundScene>> m_rounds;
-    int m_round = 0;
-    int m_lines = 0, m_visual = 0, m_linesPerRound = 3;
+    int m_round = 0;  // 화면에 그리는 라운드. 로직의 PieceFilled를 받고, 끝 연출이 끝나면 넘긴다
+    int m_visual = 0, m_linesPerRound = 3;
+    int m_seenLines = 0;  // 마지막으로 그림에 반영한 linesInRound() 값
+    int m_clearRow = 0, m_clearCount = 1;  // 마지막 LinesCleared의 줄 위치와 개수 (그림 효과 위치용)
     int m_t = 0;
     int m_accMs = 0;
     int m_flashT = -1;

@@ -812,7 +812,6 @@ void KitchenRound::reset() {
     flyers_.clear(); fish_.clear(); bites_.clear(); splashes_.clear(); splashX_.clear();
     lastT_ = 0; earnedT_ = -1; endStart_ = -1; endFrame_ = 0; kickT_ = -100; lastNext_ = -1; endPiece_ = 0;
 }
-void KitchenRound::specialEvent(int t) { if (endStart_ < 0) bites_.push_back(t); }
 void KitchenRound::onLinesCleared(const vector<int>& rows, int, int t) {
     int k = 0;
     for (int r : rows) {

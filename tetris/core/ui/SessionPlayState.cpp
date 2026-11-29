@@ -52,3 +52,7 @@ int SessionPlayState::piecePillIndex() const { return m_session.current().pillCe
 int SessionPlayState::pillCount(int kind) const { return m_session.inventory().count(kind == 0 ? PillType::Blue : PillType::Red); }
 bool SessionPlayState::hidden(int x, int y) const { return m_session.board().isHidden(Point{x, y}); }
 bool SessionPlayState::marked(int x, int y) const { return m_session.board().isMarked(Point{x, y}); }
+int SessionPlayState::linesToNextPiece() const { return m_session.progress().linesUntilNextPiece(); }
+bool SessionPlayState::photoComplete() const { return m_session.progress().isComplete(); }
+bool SessionPlayState::bossActive() const { return m_session.boss().isActive(); }
+int SessionPlayState::slowLeftMs() const { return m_session.speed().slowLeftMs(); }

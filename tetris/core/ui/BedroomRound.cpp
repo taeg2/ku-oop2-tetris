@@ -369,7 +369,6 @@ void BedroomRound::drawBed(Frame& fr, int t) {
     if ((eyeT_ >= 0 && t >= eyeLand && t < eyeLand + 22) || (closT_ >= 0 && t >= closT_ && t < closT_ + 16) || (chestT_ >= 0 && t >= chestT_ && t < chestT_ + 18)
         || (pf >= L0 && pf < L0 + 16)) shake = (t % 2) ? 1 : -1;
     blitFrame(fr, BedroomArt::BED_FRAME, 131, 0, 175, 167);
-    bool hide = snatchT_ >= 0 && t - snatchT_ < 10;
     int k;
     if (endT_ >= 0 && ee >= 0) {
         bool banging = false;
@@ -382,7 +381,6 @@ void BedroomRound::drawBed(Frame& fr, int t) {
     } else if (pf < MOM_LEAVE + 4) k = 4;
     else if (pf < L0) k = (pf / 8) % 2;
     else if (pf < PLAY0) { static const int LOOK[4] = { 2, 3, 4, 3 }; k = LOOK[(pf / 6) % 4]; }
-    else if (hide) k = 6;
     else { int g = (pf / 7) % 9; k = g == 3 ? 2 : g == 4 ? 3 : g == 6 ? 4 : 5; }
     if (k >= 0) blitFrame(fr, BedroomArt::KID_BED, 122, k, 179 + rr(shake), 175);
     else if (ee < CRAWL1) blitFrame(fr, BedroomArt::KID_CRAWL, 118, min(7, (ee - KID_UP) / 2), 181, 175);
@@ -501,20 +499,10 @@ void BedroomRound::drawTentacle(Frame& fr, float bx, float by, float tx, float t
 void BedroomRound::drawTentacles(Frame& fr, int t) {
     float tk = tentOut(t);
     if (tk <= 0) return;
-    float prog = 0, gx = 0, gy = 0;
-    if (snatchT_ >= 0) {
-        int g = t - snatchT_;
-        prog = g < 7 ? ease(g / 5.0f) : 1 - ease((g - 7) / 6.0f);
-        gx = static_cast<float>(pieceX_ + 8); gy = static_cast<float>(max(pieceY_, BY + 44) + 8);
-    }
     float tfx = CHEST[6][0], tfy = CHEST[6][1], tgx = CHEST[7][0], tgy = CHEST[7][1];
     for (int j = 0; j < 4; ++j) {
         float s = 0.15f + j * 0.24f, x = tfx + (tgx - tfx) * s - 4, y = tfy + (tgy - tfy) * s - 2, L = (18 + (j % 2) * 10) * tk;
         drawTentacle(fr, x, y + 2, x + sin(t * 0.25f + j) * 8, y - L, t, 7, 2, 1.0f, 40 + j);
-    }
-    if (snatchT_ >= 0 && snatchSrc_ == 0) {
-        float bx = (tfx + tgx) / 2, by = (tfy + tgy) / 2;
-        drawTentacle(fr, bx, by, bx + (gx - bx) * prog, by + (gy - by) * prog, t, 8, 3, prog > 0.9f ? 1.0f : 0.3f, 88);
     }
 }
 void BedroomRound::drawMist(Frame& fr, int t, float k) {
@@ -655,31 +643,12 @@ void BedroomRound::drawForeground(Frame& fr, const PlayStateReader&, int t) {
                 float y = BED_FL[1] + (BED_HL[1] - BED_FL[1]) * tq, x = fx + (hx - fx) * tq + side * 2, L = (28 + j * 8) * tk;
                 drawTentacle(fr, x, y + 3, x + side * L, y + 8 + j * 3 + sin(t * 0.3f + j) * 5, t, 9, 2, 1.0f, j + (side > 0 ? 10 : 0));
             }
-        if (snatchT_ >= 0 && snatchSrc_ == 1) {
-            int g = t - snatchT_;
-            float prog = g < 7 ? ease(g / 5.0f) : 1 - ease((g - 7) / 6.0f), gx = static_cast<float>(pieceX_ + 8), gy = static_cast<float>(max(pieceY_, BY + 44) + 8);
-            float bx = BED_FL[0] + (BED_HL[0] - BED_FL[0]) * 0.4f, by = BED_FL[1] + (BED_HL[1] - BED_FL[1]) * 0.4f;
-            drawTentacle(fr, bx, by, bx + (gx - bx) * prog, by + (gy - by) * prog, t, 8, 3, prog > 0.9f ? 1.0f : 0.3f, 77);
-        }
     }
     drawBed(fr, t);
     drawToys(fr);
     if (tk > 0) drawMist(fr, t, tk);
     if (pf < PLAY0) drawIntro(fr, pf);
     if (endT_ >= 0 && ee >= 0) drawEnding(fr, t);
-}
-void BedroomRound::drawHud(Frame& fr, int, int t) {
-    (void)t;
-    if (swapLeftRight()) {
-        int x = BX + 26, y = BY - 24;
-        uint8_t bg = C(60, 16, 26), ol = C(200, 60, 70), ar = C(250, 210, 210), lt = C(255, 200, 90);
-        fr.rect(x, y, 31, 12, ol); fr.rect(x + 1, y + 1, 29, 10, bg);
-        fr.set(x, y, bg); fr.set(x + 30, y, bg); fr.set(x, y + 11, bg); fr.set(x + 30, y + 11, bg);
-        fr.poly({ {x + 4, y + 5}, {x + 8, y + 2}, {x + 8, y + 8} }, ar);
-        fr.poly({ {x + 26, y + 5}, {x + 22, y + 2}, {x + 22, y + 8} }, ar);
-        fr.hline(x + 8, x + 22, y + 5, ar);
-        text(fr, "L", x + 11, y + 3, lt); text(fr, "R", x + 17, y + 3, lt);
-    }
 }
 void BedroomRound::drawEffects(Frame&, const PlayStateReader&, int t) {
     int pf = f(t), ee = e(t);
@@ -700,36 +669,23 @@ void BedroomRound::drawEffects(Frame&, const PlayStateReader&, int t) {
     }
 }
 bool BedroomRound::endingDone() const { return endT_ >= 0 && lastT_ - endT_ >= END_LEN; }
-bool BedroomRound::swapLeftRight() const {
-    return eyeT_ >= 0 && lastT_ >= eyeT_ + 20 && (endT_ < 0 || lastT_ - endT_ < GOO_DRY);
-}
 void BedroomRound::reset() {
     started_ = false; lines_ = 0; clearT_ = -100; clearN_ = 1;
     eyeT_ = closT_ = chestT_ = endT_ = -1;
-    stains_.clear(); nextStainT_ = snatchT_ = nextSnatchT_ = -1;
+    stains_.clear(); nextStainT_ = -1;
 }
-void BedroomRound::specialEvent(int t) { if (chestT_ >= 0 && snatchT_ < 0 && endT_ < 0) { snatchT_ = t; snatchSrc_ = static_cast<int>(rnd() % 2); } }
 void BedroomRound::onLinesCleared(const vector<int>& rows, int totalLines, int t) {
     lines_ = min(20, totalLines);
     clearT_ = t; clearN_ = max(1, static_cast<int>(rows.size()));
-    if (lines_ >= 3 && eyeT_ < 0) eyeT_ = t;
-    if (lines_ >= 7 && closT_ < 0) closT_ = t;
-    if (lines_ >= 9 && chestT_ < 0) chestT_ = t;
     if (lines_ >= 20 && endT_ < 0) endT_ = t + 8;
 }
 void BedroomRound::track(const PlayStateReader& g, int t) {
-    bool ending = endT_ >= 0;
-    if (chestT_ >= 0 && !ending && playing(t)) {
-        if (nextSnatchT_ < 0) nextSnatchT_ = chestT_ + 20;
-        if (snatchT_ < 0 && t >= nextSnatchT_ && !g.clearing()) {
-            snatchT_ = t; snatchSrc_ = static_cast<int>(rnd() % 2);
-            nextSnatchT_ = t + max(24, 70 - lines_ * 2) + static_cast<int>(rnd() % 30);
-        }
+    // 보스(안개) 연출은 로직의 Boss가 켜져 있을 때만 단계별로 나온다 (눈 -> 옷장 -> 상자)
+    if (g.bossActive() && endT_ < 0) {
+        if (lines_ >= 3 && eyeT_ < 0) eyeT_ = t;
+        if (lines_ >= 7 && closT_ < 0) closT_ = t;
+        if (lines_ >= 9 && chestT_ < 0) chestT_ = t;
     }
-    if (snatchT_ >= 0 && t - snatchT_ >= 14) snatchT_ = -1;
-    int mx = 99, my = 99;
-    for (auto& q : g.pieceCells()) { mx = min(mx, q.first); my = min(my, q.second); }
-    if (mx < 99) { pieceX_ = BX + mx * 8; pieceY_ = BY + my * 8; }
 }
 void BedroomRound::update(const PlayStateReader& g, int t) {
     if (!started_) { started_ = true; start_ = t; }

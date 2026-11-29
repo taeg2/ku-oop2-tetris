@@ -18,6 +18,7 @@ public:
     inline static const int kFrameMs = 100;
     explicit AlbumView(Point origin);
     void open(int stage, int clearedRound);  // clearedRound: 방금 깬 라운드 번호, 처음 열 때는 -1
+    void open(int stage, int clearedRound, const vector<bool>& remembered);  // 깬 칸을 StoryArt::remembered()에서 받는다 (1-5)
     void handle(Command command);
     void update(int dtMs) override;
     void draw(Console& console) const override;

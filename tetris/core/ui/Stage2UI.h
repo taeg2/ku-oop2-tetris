@@ -1,4 +1,5 @@
 #pragma once
+#include "common/GameConfig.h"
 #include "ui/PixelArt.h"
 #include "ui/PixelFont.h"
 #include "ui/PlayStateReader.h"
@@ -52,6 +53,16 @@ inline void pills(Frame& f, int t, const PlayStateReader& g, int x0 = 28, int y0
             f.rect(px, py, 6, 6, i < have ? C(ps[k].a) : C(70, 66, 78));
             if (i < have) f.hline(px + 1, px + 3, py + 1, C(ps[k].lit));
         }
+    }
+    // 파란 약 감속 중: 파란 약 칸이 깜빡이고, 아래 막대가 남은 시간(SpeedController::slowLeftMs)만큼 줄어든다
+    int slow = g.slowLeftMs();
+    if (slow > 0) {
+        int x = x0, y = y0;
+        uint8_t glow = (t / 3) % 2 ? C(170, 210, 255) : C(70, 130, 230);
+        f.hline(x - 2, x + 35, y - 2, glow); f.hline(x - 2, x + 35, y + 19, glow);
+        f.vline(x - 2, y - 2, y + 19, glow); f.vline(x + 35, y - 2, y + 19, glow);
+        int w = max(1, min(34, slow * 34 / config::kBluePillDurationMs));
+        f.rect(x - 1, y + 21, 36, 3, ol); f.hline(x, x + w - 1, y + 22, C(170, 210, 255));
     }
 }
 }

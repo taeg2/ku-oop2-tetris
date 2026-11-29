@@ -34,6 +34,12 @@ void AlbumView::open(int stage, int clearedRound) {
     m_pick = -1;
     m_stageFinished = false;
 }
+void AlbumView::open(int stage, int clearedRound, const vector<bool>& remembered) {
+    m_album.setStage(stage);
+    m_album.open(clearedRound, m_t, remembered);
+    m_pick = -1;
+    m_stageFinished = false;
+}
 int AlbumView::takePick() { int p = m_pick; m_pick = -1; return p; }
 void AlbumView::handle(Command command) {
     if (!m_album.isOpen() || m_album.flipping()) return;

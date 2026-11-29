@@ -17,7 +17,6 @@ public:
     void update(int dtMs) override;
     void draw(Console& console) const override;
     bool isOpen() const { return m_open; }
-    bool hasChoice() const { return m_choice != Choice::None; }
     Choice takeChoice();
     const Frame& frame() const { return m_frame; }
     void render() const;

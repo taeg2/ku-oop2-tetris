@@ -34,13 +34,14 @@ void StoryArt::beginStage(int stageIndex) {
         if (m_session->isFailed()) {
             m_session->restartBoard();  // 재도전: 지금 라운드부터 다시
         }
+        m_stageArt->showRound(currentSlot());  // 앨범을 다녀왔으면 다음 라운드 그림으로
         return;
     }
     if (m_session) {
         m_session->changeStage(m_catalog.get(stageIndex));  // 그림(StageArtView)은 같은 세션을 계속 읽는다
     } else {
         m_session = make_unique<StageSession>(m_catalog.get(stageIndex), m_sound, m_rng);
-        m_stageArt = make_unique<StageArtView>(kArtOrigin, *m_session, config::kLinesPerPiece);
+        m_stageArt = make_unique<StageArtView>(kArtOrigin, *m_session);
         m_session->subscribe(*this);
         m_session->subscribe(*m_stageArt);
     }
@@ -48,6 +49,7 @@ void StoryArt::beginStage(int stageIndex) {
     m_roundInStage = 0;
     m_lastCleared = -1;
     m_roundEndPending = false;
+    m_stageArt->showRound(currentSlot());
 }
 
 int StoryArt::currentSlot() const {

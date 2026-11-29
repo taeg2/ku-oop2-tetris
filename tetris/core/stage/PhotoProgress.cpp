@@ -25,10 +25,6 @@ int PhotoProgress::linesUntilNextPiece() const {
     return isComplete() ? 0 : config::kLinesPerPiece - m_lines;
 }
 
-bool PhotoProgress::isHalf() const {
-    return m_pieces >= config::kBossAppearPieces;
-}
-
 bool PhotoProgress::isComplete() const {
     return m_pieces >= config::kPhotoPieces;
 }

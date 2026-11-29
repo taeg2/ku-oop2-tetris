@@ -10,7 +10,6 @@ public:
     void addLines(int count);
     int pieces() const { return m_pieces; }
     int linesUntilNextPiece() const;
-    bool isHalf() const;
     bool isComplete() const;
     void reset();
 

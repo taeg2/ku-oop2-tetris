@@ -20,13 +20,12 @@ public:
     bool playChosen() const { return detail_ && focus_ == 1 && sel_ <= unlocked_; }
     void setStage(int s) { stage_ = s; }
     int stage() const { return stage_; }
-    bool stageComplete() const { for (int s = 0; s < available(stage_); ++s) if (!done_[stage_][s]) return false; return true; }
+    bool stageComplete() const { for (int s = 0; s < SLOTS; ++s) if (!done_[stage_][s]) return false; return true; }
     void startFlip(int t) { flipT_ = t; }
     bool flipping() const { return flipT_ >= 0; }
     bool flipDone(int t) const { return flipT_ >= 0 && t - flipT_ >= FLIP_END; }
     void endFlip() { flipT_ = -1; stage_ = min(STAGES - 1, stage_ + 1); }
     int openedAt() const { return openT_; }
-    static int available(int) { return SLOTS; }
     static void drawIcon(Frame& f, int slot, int cx, int cy);  // 라운드 사진 그림 (52x36), slot = stage * 4 + 칸
     static const char* roundName(int slot);
     static const char* memoryName(int slot);

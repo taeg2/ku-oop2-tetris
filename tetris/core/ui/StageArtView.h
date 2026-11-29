@@ -21,10 +21,9 @@ public:
     void draw(Console& console) const override;
     void onEvent(const GameEvent& event) override;
     bool wantsPause() const;  // 줄 삭제 연출이나 라운드 끝 연출 중이면 true
-    int frameCount() const { return m_t; }
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     RoundScene& round() const { return *m_rounds[static_cast<size_t>(m_round)]; }
     SessionPlayState m_state;
     vector<unique_ptr<RoundScene>> m_rounds;

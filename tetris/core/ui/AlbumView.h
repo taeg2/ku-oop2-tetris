@@ -26,8 +26,8 @@ public:
     int takePick();  // 고른 라운드 번호(stage * 4 + 칸)를 돌려주고 비운다
     bool stageFinished() const { return m_stageFinished; }
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     AlbumScreen m_album;
     vector<unique_ptr<RoundScene>> m_previews;
     EmptyPlayState m_empty;

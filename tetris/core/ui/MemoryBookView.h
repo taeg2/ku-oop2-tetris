@@ -21,8 +21,8 @@ public:
     bool isOpen() const { return m_open; }
     int rememberedCount() const;
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     bool m_open = false;
     int m_sel = 0, m_current = -1, m_t = 0, m_accMs = 0, m_openT = 0;
     vector<bool> m_remembered = vector<bool>(kSlots, false);

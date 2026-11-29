@@ -22,8 +22,8 @@ public:
     Choice choice() const { return m_choice; }
     void clearChoice();
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     inline static const int kItems = 4;
     bool m_open = false;
     int m_sel = 0, m_t = 0, m_accMs = 0, m_openT = 0;

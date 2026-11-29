@@ -67,10 +67,6 @@ float FadingRound::drain(int t) const {
     if (endT_ >= 0) { int e = t - endT_; k *= max(0.0f, 1.0f - max(0, e - DRINK) / 10.0f); }
     return k;
 }
-int FadingRound::fade(int t) const {
-    (void)t;
-    return 0;
-}
 static void wallBase(Frame& f, RGB w, RGB wd) {
     uint8_t ol = C(OLC), wall = C(w), wallD = C(wd), wain = C(150, 104, 70), wainL = C(178, 128, 90), floor = C(160, 112, 72), floorD = C(136, 92, 58);
     f.rect(0, 0, 480, FLOOR_Y, wall);
@@ -335,17 +331,6 @@ void FadingRound::drawEffects(Frame& f, const PlayStateReader& g, int t) {
         for (auto& c : palette()) c = mix(c, RGB{ 10, 8, 12 }, k * 0.92f);
         if (a > 14 && a < LATER - 8) Font::center(f, "MANY YEARS LATER...", 240, 120, C(250, 240, 220));
         return;
-    }
-    int fd = fade(t);
-    if (fd > 0) {
-        uint8_t bg = C(22, 26, 42);
-        for (int y = 0; y < PlayStateReader::kRows; ++y) for (int x = 0; x < PlayStateReader::kCols; ++x) {
-            if (g.at(x, y) < 0) continue;
-            bool piece = false;
-            for (auto& c : g.pieceCells()) if (c.first == x && c.second == y) piece = true;
-            if (piece) continue;
-            for (int j = 0; j < cs; ++j) for (int i = 0; i < cs; ++i) { int s = (i + j + t / 4) % 4; if (fd >= 2 ? s != 0 : s % 2 == 0) f.set(bx + x * cs + i, by + y * cs + j, bg); }
-        }
     }
     if (on(DEADLINE, t)) {
         int a = t - evT_;

@@ -19,8 +19,8 @@ public:
     bool finished() const { return m_house.finished(); }
     int stage() const { return m_house.stage(); }
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     HouseScene m_house;
     int m_t = 0;
     int m_accMs = 0;

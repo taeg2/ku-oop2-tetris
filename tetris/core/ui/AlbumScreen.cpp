@@ -14,7 +14,7 @@ void AlbumScreen::open(int cleared, int t) {
     newSlot_ = -1;
     if (cleared >= 0 && cleared < SLOTS) { newSlot_ = done_[stage_][cleared] ? -1 : cleared; done_[stage_][cleared] = true; }
     unlocked_ = 0;
-    while (unlocked_ < available(stage_) - 1 && done_[stage_][unlocked_]) ++unlocked_;
+    while (unlocked_ < SLOTS - 1 && done_[stage_][unlocked_]) ++unlocked_;
     sel_ = unlocked_;
 }
 void AlbumScreen::drawIcon(Frame& f, int slot, int cx, int cy) {

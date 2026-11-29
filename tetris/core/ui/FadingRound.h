@@ -40,7 +40,6 @@ private:
     bool officeBoard(int t) const { return (laterT_ >= 0 && t - laterT_ >= 0 && t - laterT_ < LATER / 2) || !old(t); }
     bool old(int t) const { return shown_ > PART1 || (laterT_ >= 0 && t - laterT_ >= LATER / 2); }
     float drain(int t) const;
-    int fade(int t) const;
     static Event eventFor(int line);
     int dur() const { return ev_ == BLUR || ev_ == STATIC ? 44 : EV; }
     bool on(Event k, int t) const { return ev_ == k && t - evT_ >= 0 && t - evT_ < dur(); }

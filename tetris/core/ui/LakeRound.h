@@ -11,7 +11,6 @@ public:
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;
     static const int FADE0 = 114;
     bool endingDone() const override { return endStart_ >= 0 && endFrame_ >= FADE0 + 12; }
-    void specialEvent(int t);
 protected:
     void drawBackground(Frame& f, const PlayStateReader& g, int t) override;
     void drawForeground(Frame& f, const PlayStateReader& g, int t) override;

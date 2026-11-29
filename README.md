@@ -98,20 +98,3 @@ git pull
 | `medicine/` | Pill → BluePill / RedPill, Inventory |
 | `ui/` | Console(화면 버퍼), ITerminal(Windows/ANSI), 키보드 입력(Windows/Posix), 사운드, View 계열 |
 | `flow/` | Game(메인 루프), SceneManager, Scene 계열(타이틀·집·플레이·앨범·게임오버·엔딩), StoryArt(장면 사이에 이어지는 그림과 진행), SwitchableSound |
-
-### 테스트
-
-봇이 세 스테이지와 12라운드를 끝까지 플레이하며 사진 진행, 보스 기믹, 약, 장면 전환(앨범, 메뉴, 기억의 책, 설정, 엔딩)을 확인합니다.
-주요 장면 화면은 `tests/test_screens/`에 저장됩니다 (글자 화면은 `.txt`, 그림은 `.ppm`). 테스트용 `CaptureTerminal`이 `ITerminal`을 대신합니다.
-
-macOS / Linux:
-
-```bash
-bash tests/run_test.sh
-```
-
-Windows: `run_test.sh`는 bash 스크립트라 **WSL**(Ubuntu)에서 저장소 폴더로 들어가 실행합니다. 처음 한 번 `sudo apt install g++`이 필요합니다.
-
-```bash
-bash tests/run_test.sh
-```

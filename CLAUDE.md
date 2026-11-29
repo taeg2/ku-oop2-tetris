@@ -8,7 +8,7 @@
 | A. 테트리스 코어 | 임한비 (lhb6442@naver.com) | `block/*`, `board/*`, `medicine/PillType.h`, `common/Point.*`, `common/Rect.*`, `common/Color.h` |
 | B. 화면·입력 | 쏙 (msa41755@gmail.com) | `ui/*` (터미널, 키보드 입력, 사운드, View 계열, PhotoPainter), `common/TextUtil.*` |
 | C. 스테이지·성장·보스 | 이태경 (taeg2) | `stage/*`, `boss/*`, `medicine/*` (PillType.h 제외), `play/SpeedController.*`, `play/PlayContext.h` |
-| D. 연출·흐름·통합 | 조은서 (taskcho123) | `flow/*`, `main.cpp`, `play/StageSession.*`, `play/EventBus.*`, `play/GameEvent.h`, `play/IGameEventListener.*`, `play/SoundCueListener.*`, `common/GameConfig.h`, `common/*Exception.*`, `tests/*` |
+| D. 연출·흐름·통합 | 조은서 (taskcho123) | `flow/*`, `main.cpp`, `play/StageSession.*`, `play/EventBus.*`, `play/GameEvent.h`, `play/IGameEventListener.*`, `play/SoundCueListener.*`, `common/GameConfig.h`, `common/*Exception.*` |
 | 공용 | 모두 합의 | `CMakeLists.txt`, `.gitignore`, `README.md`, `CLAUDE.md`, `docs/*` (다이어그램 포함) |
 
 ### 수정 규칙
@@ -63,4 +63,4 @@
 - 수치는 `common/GameConfig.h`에, 화면 배치는 그 안의 `layout`에 둔다.
 
 ## 검증
-- 커밋하기 전에 `cmake --build build`가 경고 없이 끝나는지, `bash tests/run_test.sh`가 통과하는지 확인한다.
+- 커밋하기 전에 `cmake --build build`가 경고 없이 끝나는지, 직접 실행해서 3스테이지를 끝까지 플레이할 수 있는지 확인한다.

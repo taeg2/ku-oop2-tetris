@@ -474,7 +474,6 @@ void LakeRound::reset() {
     flyers_.clear(); arrived_ = 0; memoryT_ = -1; windStart_ = -1; gusts_ = 0;
     boatUp_ = 0; endStart_ = -1; endFrame_ = 0; boatX_ = 336; boatY_ = 150;
 }
-void LakeRound::specialEvent(int t) { if (endStart_ < 0 && (windFrame(t) < 0 || windFrame(t) > 30)) windStart_ = t; }
 float LakeRound::wind(int t) const {
     int k = windFrame(t);
     if (k < 0 || k >= 20) return 0.0f;

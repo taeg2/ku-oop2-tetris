@@ -34,6 +34,7 @@ public:
     virtual void reset() {}
     virtual void update(const PlayStateReader&, int) {}
     virtual void onLinesCleared(const vector<int>&, int, int) {}
+    virtual void onBossTriggered(int) {}  // 로직의 보스 기믹이 발동했다 (연출이 있는 라운드만 재정의)
     virtual bool endingDone() const { return true; }  // 라운드 끝 연출(페이드)까지 끝났는가
     virtual bool playing(int) const { return true; }  // false면 연출 중이라 블록을 멈춰야 한다
 protected:

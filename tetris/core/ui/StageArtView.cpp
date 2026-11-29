@@ -63,6 +63,8 @@ void StageArtView::onEvent(const GameEvent& event) {
         for (int i = 0; i < visual - m_visual; ++i) rows.push_back(min(PlayStateReader::kRows - 1, event.row + i % max(1, event.value)));
         m_visual = visual;
         round().onLinesCleared(rows, m_visual, m_t);
+    } else if (event.type == GameEvent::Type::BossTriggered) {
+        round().onBossTriggered(m_t);
     } else if (event.type == GameEvent::Type::PieceFilled) {
         m_advance = true;  // 끝 연출이 끝나면 update()에서 다음 라운드로 넘긴다
     }

@@ -668,19 +668,6 @@ void BedroomRound::drawForeground(Frame& fr, const PlayStateReader&, int t) {
     if (pf < PLAY0) drawIntro(fr, pf);
     if (endT_ >= 0 && ee >= 0) drawEnding(fr, t);
 }
-void BedroomRound::drawHud(Frame& fr, int, int t) {
-    (void)t;
-    if (swapLeftRight()) {
-        int x = BX + 26, y = BY - 24;
-        uint8_t bg = C(60, 16, 26), ol = C(200, 60, 70), ar = C(250, 210, 210), lt = C(255, 200, 90);
-        fr.rect(x, y, 31, 12, ol); fr.rect(x + 1, y + 1, 29, 10, bg);
-        fr.set(x, y, bg); fr.set(x + 30, y, bg); fr.set(x, y + 11, bg); fr.set(x + 30, y + 11, bg);
-        fr.poly({ {x + 4, y + 5}, {x + 8, y + 2}, {x + 8, y + 8} }, ar);
-        fr.poly({ {x + 26, y + 5}, {x + 22, y + 2}, {x + 22, y + 8} }, ar);
-        fr.hline(x + 8, x + 22, y + 5, ar);
-        text(fr, "L", x + 11, y + 3, lt); text(fr, "R", x + 17, y + 3, lt);
-    }
-}
 void BedroomRound::drawEffects(Frame&, const PlayStateReader&, int t) {
     int pf = f(t), ee = e(t);
     float flash = 0;
@@ -700,15 +687,13 @@ void BedroomRound::drawEffects(Frame&, const PlayStateReader&, int t) {
     }
 }
 bool BedroomRound::endingDone() const { return endT_ >= 0 && lastT_ - endT_ >= END_LEN; }
-bool BedroomRound::swapLeftRight() const {
-    return eyeT_ >= 0 && lastT_ >= eyeT_ + 20 && (endT_ < 0 || lastT_ - endT_ < GOO_DRY);
-}
 void BedroomRound::reset() {
     started_ = false; lines_ = 0; clearT_ = -100; clearN_ = 1;
     eyeT_ = closT_ = chestT_ = endT_ = -1;
-    stains_.clear(); nextStainT_ = snatchT_ = nextSnatchT_ = -1;
+    stains_.clear(); nextStainT_ = snatchT_ = -1;
 }
-void BedroomRound::specialEvent(int t) { if (chestT_ >= 0 && snatchT_ < 0 && endT_ < 0) { snatchT_ = t; snatchSrc_ = static_cast<int>(rnd() % 2); } }
+// 낚아채기 연출은 로직의 보스 기믹(안개)이 발동할 때만 일어난다
+void BedroomRound::onBossTriggered(int t) { if (chestT_ >= 0 && snatchT_ < 0 && endT_ < 0) { snatchT_ = t; snatchSrc_ = static_cast<int>(rnd() % 2); } }
 void BedroomRound::onLinesCleared(const vector<int>& rows, int totalLines, int t) {
     lines_ = min(20, totalLines);
     clearT_ = t; clearN_ = max(1, static_cast<int>(rows.size()));
@@ -718,14 +703,6 @@ void BedroomRound::onLinesCleared(const vector<int>& rows, int totalLines, int t
     if (lines_ >= 20 && endT_ < 0) endT_ = t + 8;
 }
 void BedroomRound::track(const PlayStateReader& g, int t) {
-    bool ending = endT_ >= 0;
-    if (chestT_ >= 0 && !ending && playing(t)) {
-        if (nextSnatchT_ < 0) nextSnatchT_ = chestT_ + 20;
-        if (snatchT_ < 0 && t >= nextSnatchT_ && !g.clearing()) {
-            snatchT_ = t; snatchSrc_ = static_cast<int>(rnd() % 2);
-            nextSnatchT_ = t + max(24, 70 - lines_ * 2) + static_cast<int>(rnd() % 30);
-        }
-    }
     if (snatchT_ >= 0 && t - snatchT_ >= 14) snatchT_ = -1;
     int mx = 99, my = 99;
     for (auto& q : g.pieceCells()) { mx = min(mx, q.first); my = min(my, q.second); }

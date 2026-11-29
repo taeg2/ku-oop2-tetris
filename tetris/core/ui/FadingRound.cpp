@@ -23,7 +23,7 @@ static void familyPhoto(Frame& f, int x, int y, int) {
     auto who = [&](int px, int h, RGB hair, RGB top) { f.disc(px, y + 4 - h, 2, C(246, 204, 164)); f.set(px, y + 2 - h, C(hair)); f.set(px - 1, y + 2 - h, C(hair)); f.rect(px - 1, y + 6 - h, 3, h - 2, C(top)); };
     who(x - 5, 8, { 168, 92, 44 }, { 120, 150, 110 }); who(x, 8, { 120, 70, 46 }, { 214, 120, 140 }); who(x + 5, 5, { 120, 70, 46 }, { 250, 200, 90 });
 }
-void FadingRound::reset() { queue_.clear(); cur_ = 0; curT_ = -1; last_ = 0; endT_ = -1; lines_ = 0; shown_ = 0; laterT_ = -1; fastT_ = -100; money_ = 5000; evT_ = -100; ev_ = NONE; act_ = WANDER; actT_ = 0; px_ = 330; target_ = 384; wanderTo_ = 372; faceL_ = false; for (int& k : shred_) k = 0; }
+void FadingRound::reset() { queue_.clear(); cur_ = 0; curT_ = -1; last_ = 0; endT_ = -1; lines_ = 0; shown_ = 0; laterT_ = -1; money_ = 5000; evT_ = -100; ev_ = NONE; act_ = WANDER; actT_ = 0; px_ = 330; target_ = 384; wanderTo_ = 372; faceL_ = false; }
 void FadingRound::onLinesCleared(const vector<int>&, int totalLines, int) { while (lines_ < totalLines && lines_ < 25) queue_.push_back(++lines_); }
 FadingRound::Event FadingRound::eventFor(int line) {
     static const Event BUSY[11] = { NONE, FASTER, BILLS, YEARS, DEADLINE, BILLS, YEARS, OVERTIME, BILLS, YEARS, FASTER };
@@ -35,9 +35,7 @@ void FadingRound::start(int t) {
     cur_ = queue_.front(); queue_.pop_front(); curT_ = t; shown_ = cur_;
     if (cur_ <= PART1) money_ += COSTS[cur_ - 1].amount;
     ev_ = eventFor(cur_); evT_ = t + 4;
-    for (int& k : shred_) k = 0;
     if (cur_ <= PART1) { act_ = ALERT; actT_ = t; target_ = ev_ == DEADLINE ? 340 : (ev_ == FASTER || ev_ == OVERTIME) ? 353 : ev_ == YEARS ? 306 : 384; }
-    if (ev_ == FASTER || ev_ == OVERTIME) fastT_ = evT_;
     if (cur_ == PART1) laterT_ = t + POP;
     if (cur_ == 25) { endT_ = t; ev_ = NONE; }
 }
@@ -51,7 +49,6 @@ void FadingRound::stepBusy(int t) {
         if (age >= 70 && t % 97 == 0) { act_ = PHONE; actT_ = t; return; }
         if (t % 2 == 0) { int d = wanderTo_ - px_; if (d == 0) wanderTo_ = wanderTo_ == 372 ? 296 : 372; else { px_ += d > 0 ? 1 : -1; faceL_ = d < 0; } }
     }
-    if ((ev_ == FASTER || ev_ == OVERTIME) && act_ == WORK && target_ == 353) { int c = (t * 7 + t / 3) % 10; shred_[c] = min(4, shred_[c] + 1); }
 }
 void FadingRound::update(const PlayStateReader&, int t) {
     last_ = t;
@@ -288,7 +285,7 @@ void FadingRound::drawHud(Frame& f, int, int t) {
     Font::center(f, label, x + 42, y + 4, ink);
     for (int i = 0; i < n; ++i) { int cx = x + 10 + (i % 5) * 16, cy = y + 18 + (i / 5) * 11; f.disc(cx, cy, 4, ol); f.disc(cx, cy, 3, i < got ? (second ? mem : life) : dim); }
 }
-void FadingRound::drawEffects(Frame& f, const PlayStateReader& g, int t) {
+void FadingRound::drawEffects(Frame& f, const PlayStateReader&, int t) {
     uint8_t ol = C(OLC);
     bool z = old(t);
     int bx = z ? MX : boardX(), by = z ? MY : boardY(), cs = z ? CS : 8, BW = cs * 10, BH = cs * 20, e = endT_ >= 0 ? t - endT_ : -1;
@@ -301,28 +298,6 @@ void FadingRound::drawEffects(Frame& f, const PlayStateReader& g, int t) {
         f.rect(px - 1, py - 1, w + 2, 13, ol); f.rect(px, py, w, 11, C(252, 250, 244)); f.rect(px, py, 4, 11, gain ? C(80, 170, 90) : C(210, 70, 70));
         Font::draw(f, txt, px + 8, py + 3, gain ? C(60, 140, 70) : C(170, 50, 50));
         for (int k = 0; k < 5; ++k) { int mx = 434 + (k - 2) * 12 + a * (k % 2 ? 2 : -2), my = gain ? 120 - a * 3 + k * 4 : 70 + a * 5 + k * 6; if (my < 0 || my > 260) continue; f.rect(mx - 5, my - 3, 11, 6, ol); f.rect(mx - 4, my - 2, 9, 4, C(120, 190, 110)); f.set(mx, my, C(70, 130, 70)); }
-    }
-    if (!old(t) && shown_ <= PART1) {
-        int top[10];
-        for (int x = 0; x < 10; ++x) { top[x] = 20; for (int y = 0; y < 20; ++y) if (g.at(x, y) >= 0) { top[x] = y; break; } }
-        uint8_t paper = C(250, 250, 244), line = C(170, 190, 220);
-        bool falling = (ev_ == FASTER || ev_ == OVERTIME) && act_ == WORK && target_ == 353;
-        if (falling) for (int k = 0; k < 8; ++k) { int col = (k * 7 + 3) % 10, x = bx + col * 8 + 2 + (k % 3), surf = by + (top[col] - min(2, shred_[col] / 2)) * 8 - 5, span = max(10, surf - by), y = by + (k * 41 + t * 4) % span, w = rnd(sin((y + k * 13) * 0.25f) * 2); if (y >= surf) continue; f.rect(x + w - 1, y - 1, 4, 7, ol); f.rect(x + w, y, 2, 5, paper); f.set(x + w, y + 2, line); f.set(x + w + 1, y + 4, line); }
-        for (int c = 0; c < 10; ++c) {
-            int full = min(2, shred_[c] / 2), bits = shred_[c] - full * 2;
-            for (int i = 0; i < full; ++i) {
-                int row = top[c] - 1 - i;
-                if (row < 0) continue;
-                bool hit = false;
-                for (auto& pc : g.pieceCells()) if (pc.first == c && pc.second == row) hit = true;
-                if (hit) continue;
-                int x = bx + c * 8, y = by + row * 8;
-                f.rect(x, y, 8, 8, ol); f.rect(x + 1, y + 1, 6, 6, paper); f.hline(x + 1, x + 4, y + 2, line); f.hline(x + 3, x + 6, y + 4, line); f.set(x + 2, y + 6, line); f.set(x + 6, y + 1, C(214, 214, 220)); f.set(x + 1, y + 6, C(214, 214, 220));
-            }
-            int sy = by + (top[c] - full) * 8 - 2;
-            for (int i = 0; i < bits && sy > by; ++i) { int x = bx + c * 8 + 1 + i * 2; f.rect(x, sy, 2, 2, paper); f.set(x, sy + 1, line); }
-        }
-        if (t - fastT_ >= 0 && t - fastT_ < FAST && ((t - fastT_) / 3) % 2 == 0) Font::center(f, ev_ == OVERTIME ? "OVERTIME! SHRED IT ALL!" : "FASTER! SHRED IT!", bx + BW / 2, by - 18, C(250, 220, 120), ol);
     }
     if (curT_ >= 0 && t - curT_ < 12 && !old(t) && shown_ % 3 == 0 && shown_ < PART1) Font::center(f, "YEARS GO BY", 320, 104, C(250, 240, 210), ol);
     if (laterT_ >= 0 && t - laterT_ >= 0 && t - laterT_ < LATER) {

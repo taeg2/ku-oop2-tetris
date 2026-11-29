@@ -17,7 +17,9 @@ void GameOverScene::handle(Command command) {
     }
 
     m_view.handle(command);
-    switch (m_view.takeChoice()) {
+    const GameOverView::Choice choice = m_view.choice();
+    m_view.clearChoice();
+    switch (choice) {
         case GameOverView::Choice::Retry:
             changeTo(make_unique<PlayScene>(m_services, m_stageIndex));
             break;

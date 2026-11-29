@@ -59,7 +59,7 @@ if (prologue.finished()) { /* open the album */ }
 
 // Album
 album.open(stage, remembered, clearedRound); // remembered: 12 bools from StoryArt, first time: clearedRound = -1
-if (album.hasPick()) { int round = album.takePick(); }   // stage * 4 + slot
+if (album.hasPick()) { album.clearPick(); /* play the next round */ }   // the album only lets you pick the next round
 if (album.stageFinished()) { /* next house scene or the ending */ }
 
 // Menu (call open() right after the game screen was drawn; it copies that picture as the background)

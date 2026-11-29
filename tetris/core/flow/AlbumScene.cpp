@@ -47,7 +47,7 @@ void AlbumScene::update(int dtMs) {
     album.update(dtMs);
 
     if (album.hasPick()) {
-        album.takePick();  // 앨범은 다음 라운드 칸만 고르게 하므로 고른 번호는 늘 지금 라운드다
+        album.clearPick();  // 앨범은 다음 라운드 칸만 고르게 하므로 고른 칸은 늘 지금 라운드다
         m_services.sound.play(SoundId::Select);
         changeTo(make_unique<PlayScene>(m_services, m_stageIndex));
         return;

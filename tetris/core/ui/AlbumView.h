@@ -23,7 +23,7 @@ public:
     void draw(Console& console) const override;
     bool isOpen() const { return m_album.isOpen(); }
     bool hasPick() const { return m_pick >= 0; }
-    int takePick();  // 고른 라운드 번호(stage * 4 + 칸)를 돌려주고 비운다
+    void clearPick();  // 고른 것을 처리했다고 표시한다 (앨범은 다음 라운드 칸만 고르게 한다)
     bool stageFinished() const { return m_stageFinished; }
     const Frame& frame() const { return m_frame; }
 private:

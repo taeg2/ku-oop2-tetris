@@ -47,10 +47,8 @@ void GameOverView::handle(Command command) {
         default: break;
     }
 }
-GameOverView::Choice GameOverView::takeChoice() {
-    Choice c = m_choice;
+void GameOverView::clearChoice() {
     m_choice = Choice::None;
-    return c;
 }
 void GameOverView::update(int dtMs) {
     View::update(dtMs);

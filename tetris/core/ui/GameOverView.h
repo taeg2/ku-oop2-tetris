@@ -17,7 +17,8 @@ public:
     void update(int dtMs) override;
     void draw(Console& console) const override;
     bool isOpen() const { return m_open; }
-    Choice takeChoice();
+    Choice choice() const { return m_choice; }
+    void clearChoice();
     const Frame& frame() const { return m_frame; }
 private:
     void render() const;

@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
 #include "flow/GameServices.h"
-#include "ui/Command.h"
+#include "common/Command.h"
 #include "ui/Console.h"
 using namespace std;
 

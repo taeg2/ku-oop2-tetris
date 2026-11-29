@@ -1,6 +1,6 @@
 #pragma once
 #include "ui/PixelArt.h"
-#include "ui/Command.h"
+#include "common/Command.h"
 #include "ui/HouseRooms.h"
 #include "ui/People.h"
 #include <string>

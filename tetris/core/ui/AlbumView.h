@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 #include "ui/AlbumScreen.h"
-#include "ui/Command.h"
+#include "common/Command.h"
 #include "ui/EmptyPlayState.h"
 #include "ui/RoundScene.h"
 #include "ui/SixelEncoder.h"

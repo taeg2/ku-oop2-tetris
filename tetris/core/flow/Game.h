@@ -8,7 +8,7 @@
 #include "stage/StageCatalog.h"
 #include "ui/Console.h"
 #include "ui/IInputSource.h"
-#include "ui/ISoundPlayer.h"
+#include "common/ISoundPlayer.h"
 #include "ui/ITerminal.h"
 using namespace std;
 

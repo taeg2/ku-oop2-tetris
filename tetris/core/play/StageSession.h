@@ -11,8 +11,8 @@
 #include "play/SoundCueListener.h"
 #include "play/SpeedController.h"
 #include "stage/StageConfig.h"
-#include "ui/Command.h"
-#include "ui/ISoundPlayer.h"
+#include "common/Command.h"
+#include "common/ISoundPlayer.h"
 using namespace std;
 
 // 스테이지 한 판의 규칙을 진행한다. 보드·블록·사진 진행·속도·보스·약을 소유하고

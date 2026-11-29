@@ -6,7 +6,7 @@
 | 담당 | 사람 (GitHub) | 파일 (`tetris/core/` 기준) |
 |---|---|---|
 | A. 테트리스 코어 | 임한비 (lhb6442@naver.com) | `block/*`, `board/*`, `medicine/PillType.h`, `common/Point.*`, `common/Rect.*`, `common/Color.h` |
-| B. 화면·입력 | 쏙 (msa41755@gmail.com) | `ui/*` (터미널, 키보드 입력, 사운드, View 계열, 라운드 그림), `common/TextUtil.*` |
+| B. 화면·입력 | 쏙 (msa41755@gmail.com) | `ui/*` (터미널, 키보드 입력, 사운드, View 계열, 라운드 그림), `common/TextUtil.*`, `common/Command.h`, `common/ISoundPlayer.*` |
 | C. 스테이지·성장·보스 | 이태경 (taeg2) | `stage/*`, `boss/*`, `medicine/*` (PillType.h 제외), `play/SpeedController.*`, `play/PlayContext.h` |
 | D. 연출·흐름·통합 | 조은서 (taskcho123) | `flow/*`, `main.cpp`, `play/StageSession.*`, `play/EventBus.*`, `play/GameEvent.h`, `play/IGameEventListener.*`, `play/SoundCueListener.*`, `common/GameConfig.h`, `common/*Exception.*` |
 | 공용 | 모두 합의 | `CMakeLists.txt`, `.gitignore`, `README.md`, `CLAUDE.md`, `docs/*` (다이어그램 포함) |

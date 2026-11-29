@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include "ui/Command.h"
+#include "common/Command.h"
 #include "ui/HouseScene.h"
 #include "ui/SixelEncoder.h"
 #include "ui/View.h"

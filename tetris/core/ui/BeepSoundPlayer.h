@@ -3,7 +3,7 @@
 #include <deque>
 #include <mutex>
 #include <thread>
-#include "ui/ISoundPlayer.h"
+#include "common/ISoundPlayer.h"
 using namespace std;
 
 // Windows Beep()로 효과음을 낸다. (Windows 전용, main.cpp에서만 생성)

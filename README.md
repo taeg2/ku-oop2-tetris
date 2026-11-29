@@ -89,7 +89,7 @@ git pull
 | 폴더 | 내용 |
 |---|---|
 | `main.cpp` | OS에 맞는 터미널·키보드·사운드 구체 객체를 만들어 `Game`에 주입 |
-| `common/` | Point, Rect, TextUtil(UTF-8 변환), 예외 계층, GameConfig(모든 수치) |
+| `common/` | Point, Rect, TextUtil(UTF-8 변환), Command·ISoundPlayer(로직과 ui가 함께 쓰는 입력 명령·효과음 인터페이스), 예외 계층, GameConfig(모든 수치) |
 | `block/` | Tetromino, BlockGenerator(7-bag) |
 | `board/` | Board, Cell |
 | `play/` | StageSession(한 판 규칙), SpeedController, EventBus(옵저버), PlayContext |

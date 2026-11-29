@@ -15,13 +15,11 @@ public:
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;
     bool endingDone() const override;
     bool playing(int t) const override { return started_ && t - start_ >= PLAY0 && (endT_ < 0 || t < endT_); }
-    bool swapLeftRight() const;
-    void specialEvent(int t);
 protected:
     void drawBackground(Frame& f, const PlayStateReader& g, int t) override;
     void drawForeground(Frame& f, const PlayStateReader& g, int t) override;
     void drawNext(Frame&, int, int) override {}
-    void drawHud(Frame& f, int lines, int t) override;
+    void drawHud(Frame&, int, int) override {}
     void drawEffects(Frame& f, const PlayStateReader& g, int t) override;
 private:
     static const int MOM_TALK0 = 6, MOM_TALK1 = 30, MOM_LEAVE = 32, DOOR_SHUT = 38, L0 = 62, B0 = 72, BOOK_FLY0 = 80, BOOK_FLY1 = 96;
@@ -34,12 +32,9 @@ private:
     int start_ = 0, lastT_ = 0, lines_ = 0, clearT_ = -100, clearN_ = 1;
     int eyeT_ = -1, closT_ = -1, chestT_ = -1, endT_ = -1;
     vector<Stain> stains_;
-    int nextStainT_ = -1, snatchT_ = -1, nextSnatchT_ = -1, snatchSrc_ = 0;
-    int pieceX_ = 0, pieceY_ = 0;
-    unsigned rng_ = 12345;
+    int nextStainT_ = -1;
     int f(int t) const { return t - start_; }
     int e(int t) const { return endT_ >= 0 ? t - endT_ : -1; }
-    unsigned rnd() { rng_ = rng_ * 1103515245u + 12345u; return (rng_ >> 8) & 0xFFFFFF; }
     void drawRoom(Frame& fr);
     void drawWindow(Frame& fr, int pf, int ee);
     void drawShelf(Frame& fr, int pf);

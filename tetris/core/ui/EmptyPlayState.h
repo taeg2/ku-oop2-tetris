@@ -22,6 +22,10 @@ public:
     int pillCount(int) const override { return 0; }
     bool hidden(int, int) const override { return false; }
     bool marked(int, int) const override { return false; }
+    int linesToNextPiece() const override { return 0; }
+    bool photoComplete() const override { return false; }
+    bool bossActive() const override { return false; }
+    int slowLeftMs() const override { return 0; }
 private:
     vector<int> m_rows;
 };

@@ -457,7 +457,6 @@ void BeachRound::reset() {
     kneelPoint(0, kx_, ky_); pose_ = P_KNEEL;
     puffT_ = -1; startT_ = lastT_; lines_ = 0; clearT_ = -100; clearN_ = 0; endT_ = -1; goneT_ = -1;
 }
-void BeachRound::specialEvent(int) { if (cur_ < 5 && endT_ < 0) ++pending_; }
 void BeachRound::onLinesCleared(const vector<int>& rows, int totalLines, int t) {
     lines_ = min(10, totalLines);
     clearT_ = t; clearN_ = static_cast<int>(rows.size());

@@ -21,9 +21,9 @@ static void photo(Frame& f, int slot, int x, int y, int state, int t) {
     if (state == 1) {
         tmp.rect(0, 0, 60, 44, key);
         AlbumScreen::drawIcon(tmp, slot, 30, 22);
-        const auto& p = palette();
+        const vector<RGB> p = palette();  // copy: C() below adds colors to the palette, so reading the live palette would run past gray
         vector<uint8_t> gray(p.size(), 0);
-        for (size_t i = 0; i < p.size() && i < 256; ++i) { int l = (p[i].r * 3 + p[i].g * 6 + p[i].b) / 10; gray[i] = C(min(255, l / 2 + 120) & ~15, min(255, l / 2 + 116) & ~15, min(255, l / 2 + 104) & ~15); }
+        for (size_t i = 0; i < p.size(); ++i) { int l = (p[i].r * 3 + p[i].g * 6 + p[i].b) / 10; gray[i] = C(min(255, l / 2 + 120) & ~15, min(255, l / 2 + 116) & ~15, min(255, l / 2 + 104) & ~15); }
         for (int j = 4; j < 40; ++j) for (int i = 4; i < 56; ++i) { uint8_t c = tmp.get(i, j); if (c != key && c < gray.size()) f.set(x + i, y + j, gray[c]); }
         bool on = (t / 4) % 2;
         uint8_t red = on ? C(230, 80, 80) : C(250, 160, 140);

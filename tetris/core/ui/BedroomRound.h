@@ -10,11 +10,9 @@ public:
     int boardY() const override { return 80; }
     void reset() override;
     void update(const PlayStateReader& g, int t) override;
-    void track(const PlayStateReader& g, int t);
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;
     bool endingDone() const override;
     bool playing(int t) const override { return started_ && t - start_ >= PLAY0 && (endT_ < 0 || t < endT_); }
-    void onBossTriggered(int t) override;
 protected:
     void drawBackground(Frame& f, const PlayStateReader& g, int t) override;
     void drawForeground(Frame& f, const PlayStateReader& g, int t) override;
@@ -32,12 +30,8 @@ private:
     int start_ = 0, lastT_ = 0, lines_ = 0, clearT_ = -100, clearN_ = 1;
     int eyeT_ = -1, closT_ = -1, chestT_ = -1, endT_ = -1;
     vector<Stain> stains_;
-    int snatchT_ = -1, snatchSrc_ = 0;
-    int pieceX_ = 0, pieceY_ = 0;
-    unsigned rng_ = 12345;
     int f(int t) const { return t - start_; }
     int e(int t) const { return endT_ >= 0 ? t - endT_ : -1; }
-    unsigned rnd() { rng_ = rng_ * 1103515245u + 12345u; return (rng_ >> 8) & 0xFFFFFF; }
     void drawRoom(Frame& fr);
     void drawWindow(Frame& fr, int pf, int ee);
     void drawShelf(Frame& fr, int pf);

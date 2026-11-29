@@ -369,7 +369,6 @@ void BedroomRound::drawBed(Frame& fr, int t) {
     if ((eyeT_ >= 0 && t >= eyeLand && t < eyeLand + 22) || (closT_ >= 0 && t >= closT_ && t < closT_ + 16) || (chestT_ >= 0 && t >= chestT_ && t < chestT_ + 18)
         || (pf >= L0 && pf < L0 + 16)) shake = (t % 2) ? 1 : -1;
     blitFrame(fr, BedroomArt::BED_FRAME, 131, 0, 175, 167);
-    bool hide = snatchT_ >= 0 && t - snatchT_ < 10;
     int k;
     if (endT_ >= 0 && ee >= 0) {
         bool banging = false;
@@ -382,7 +381,6 @@ void BedroomRound::drawBed(Frame& fr, int t) {
     } else if (pf < MOM_LEAVE + 4) k = 4;
     else if (pf < L0) k = (pf / 8) % 2;
     else if (pf < PLAY0) { static const int LOOK[4] = { 2, 3, 4, 3 }; k = LOOK[(pf / 6) % 4]; }
-    else if (hide) k = 6;
     else { int g = (pf / 7) % 9; k = g == 3 ? 2 : g == 4 ? 3 : g == 6 ? 4 : 5; }
     if (k >= 0) blitFrame(fr, BedroomArt::KID_BED, 122, k, 179 + rr(shake), 175);
     else if (ee < CRAWL1) blitFrame(fr, BedroomArt::KID_CRAWL, 118, min(7, (ee - KID_UP) / 2), 181, 175);
@@ -501,20 +499,10 @@ void BedroomRound::drawTentacle(Frame& fr, float bx, float by, float tx, float t
 void BedroomRound::drawTentacles(Frame& fr, int t) {
     float tk = tentOut(t);
     if (tk <= 0) return;
-    float prog = 0, gx = 0, gy = 0;
-    if (snatchT_ >= 0) {
-        int g = t - snatchT_;
-        prog = g < 7 ? ease(g / 5.0f) : 1 - ease((g - 7) / 6.0f);
-        gx = static_cast<float>(pieceX_ + 8); gy = static_cast<float>(max(pieceY_, BY + 44) + 8);
-    }
     float tfx = CHEST[6][0], tfy = CHEST[6][1], tgx = CHEST[7][0], tgy = CHEST[7][1];
     for (int j = 0; j < 4; ++j) {
         float s = 0.15f + j * 0.24f, x = tfx + (tgx - tfx) * s - 4, y = tfy + (tgy - tfy) * s - 2, L = (18 + (j % 2) * 10) * tk;
         drawTentacle(fr, x, y + 2, x + sin(t * 0.25f + j) * 8, y - L, t, 7, 2, 1.0f, 40 + j);
-    }
-    if (snatchT_ >= 0 && snatchSrc_ == 0) {
-        float bx = (tfx + tgx) / 2, by = (tfy + tgy) / 2;
-        drawTentacle(fr, bx, by, bx + (gx - bx) * prog, by + (gy - by) * prog, t, 8, 3, prog > 0.9f ? 1.0f : 0.3f, 88);
     }
 }
 void BedroomRound::drawMist(Frame& fr, int t, float k) {
@@ -655,12 +643,6 @@ void BedroomRound::drawForeground(Frame& fr, const PlayStateReader&, int t) {
                 float y = BED_FL[1] + (BED_HL[1] - BED_FL[1]) * tq, x = fx + (hx - fx) * tq + side * 2, L = (28 + j * 8) * tk;
                 drawTentacle(fr, x, y + 3, x + side * L, y + 8 + j * 3 + sin(t * 0.3f + j) * 5, t, 9, 2, 1.0f, j + (side > 0 ? 10 : 0));
             }
-        if (snatchT_ >= 0 && snatchSrc_ == 1) {
-            int g = t - snatchT_;
-            float prog = g < 7 ? ease(g / 5.0f) : 1 - ease((g - 7) / 6.0f), gx = static_cast<float>(pieceX_ + 8), gy = static_cast<float>(max(pieceY_, BY + 44) + 8);
-            float bx = BED_FL[0] + (BED_HL[0] - BED_FL[0]) * 0.4f, by = BED_FL[1] + (BED_HL[1] - BED_FL[1]) * 0.4f;
-            drawTentacle(fr, bx, by, bx + (gx - bx) * prog, by + (gy - by) * prog, t, 8, 3, prog > 0.9f ? 1.0f : 0.3f, 77);
-        }
     }
     drawBed(fr, t);
     drawToys(fr);
@@ -690,10 +672,8 @@ bool BedroomRound::endingDone() const { return endT_ >= 0 && lastT_ - endT_ >= E
 void BedroomRound::reset() {
     started_ = false; lines_ = 0; clearT_ = -100; clearN_ = 1;
     eyeT_ = closT_ = chestT_ = endT_ = -1;
-    stains_.clear(); snatchT_ = -1;
+    stains_.clear();
 }
-// 낚아채기 연출은 로직의 보스 기믹(안개)이 발동할 때만 일어난다
-void BedroomRound::onBossTriggered(int t) { if (chestT_ >= 0 && snatchT_ < 0 && endT_ < 0) { snatchT_ = t; snatchSrc_ = static_cast<int>(rnd() % 2); } }
 void BedroomRound::onLinesCleared(const vector<int>& rows, int totalLines, int t) {
     lines_ = min(20, totalLines);
     clearT_ = t; clearN_ = max(1, static_cast<int>(rows.size()));
@@ -702,14 +682,7 @@ void BedroomRound::onLinesCleared(const vector<int>& rows, int totalLines, int t
     if (lines_ >= 9 && chestT_ < 0) chestT_ = t;
     if (lines_ >= 20 && endT_ < 0) endT_ = t + 8;
 }
-void BedroomRound::track(const PlayStateReader& g, int t) {
-    if (snatchT_ >= 0 && t - snatchT_ >= 14) snatchT_ = -1;
-    int mx = 99, my = 99;
-    for (auto& q : g.pieceCells()) { mx = min(mx, q.first); my = min(my, q.second); }
-    if (mx < 99) { pieceX_ = BX + mx * 8; pieceY_ = BY + my * 8; }
-}
-void BedroomRound::update(const PlayStateReader& g, int t) {
+void BedroomRound::update(const PlayStateReader&, int t) {
     if (!started_) { started_ = true; start_ = t; }
     lastT_ = t;
-    track(g, t);
 }

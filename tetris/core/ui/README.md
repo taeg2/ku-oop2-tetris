@@ -94,11 +94,11 @@ The rules live in the game logic. The art only reads them and never counts or de
 | Lines cleared in the current round | `PhotoProgress` | `StageArtView` reads `linesUntilNextPiece()` on `LinesCleared` and scales it to the round's `goal()` steps (3 real lines per round, `config::kLinesPerPiece`) |
 | Which round is being played | `StoryArt::currentSlot()` | `StoryArt` calls `StageArtView::showRound(slot)`; the art never moves to the next round by itself |
 | Round end | `PieceFilled` event | the round plays its ending; when `endingDone()` is true, `wantsPause()` turns false and the scene opens the album |
-| Boss effects | `Boss` and its gimmick (from photo 2/4) | fog and erase warnings come from `Board::isHidden()` / `isMarked()` through `BoardOverlay`; `BossTriggered` calls `RoundScene::onBossTriggered()` (Bedroom: the snatch) |
+| Boss effects | `Boss` and its gimmick (from photo 2/4) | fog and erase warnings come from `Board::isHidden()` / `isMarked()` through `BoardOverlay` |
 | Cleared rounds | `StoryArt::remembered()` | `AlbumView::open()` and `MemoryBookView::open()` receive it; the album lets you pick only the next round |
 | Pills | `Inventory` | `PlayStateReader::pillCount()` |
 
-Art-only story beats (Bedroom eyes and chest, Interview questions, Today's bills, deadline and years going by) stay as they are, but nothing in the art may look like a rule the game does not have.
+Art-only story beats (Bedroom eyes and chest; the snatch at the falling block was removed because no rule backs it; Interview questions, Today's bills, deadline and years going by) stay as they are, but nothing in the art may look like a rule the game does not have.
 
 ### Still to do (shared)
 

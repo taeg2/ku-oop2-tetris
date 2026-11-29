@@ -32,7 +32,6 @@ public:
     void clearRoundEnd();            // 라운드 끝을 처리했다고 표시
     void onEvent(const GameEvent& event) override;
 
-    bool hasSession() const { return m_session != nullptr; }
     StageSession& session() { return *m_session; }
     const StageSession& session() const { return *m_session; }
     int stageIndex() const { return m_stageIndex; }

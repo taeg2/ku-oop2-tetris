@@ -34,14 +34,11 @@ public:
     bool isFailed() const { return m_state == State::Failed; }
     bool hasActivePiece() const { return m_state == State::Falling; }
 
-    const StageConfig& config() const { return *m_config; }
     const Board& board() const { return m_board; }
     const Tetromino& current() const { return m_current; }
     Tetromino ghost() const;
     TetrominoType nextType() const { return m_generator.nextPiece().type(); }
     const PhotoProgress& progress() const { return m_progress; }
-    const SpeedController& speed() const { return m_speed; }
-    const Boss& boss() const { return m_boss; }
     const Inventory& inventory() const { return m_inventory; }
     const vector<int>& flashingRows() const { return m_flashRows; }
 

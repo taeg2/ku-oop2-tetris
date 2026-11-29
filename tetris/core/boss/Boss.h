@@ -14,8 +14,6 @@ public:
     void update(PlayContext& ctx, int dtMs);
     void onPieceSpawn(PlayContext& ctx);
 
-    bool isActive() const { return m_active; }
-
 private:
     enum class Pending { None, Activate, Deactivate };
 

@@ -26,7 +26,6 @@ public:
 
     TetrominoType type() const { return m_type; }
     Point position() const { return m_position; }
-    int rotation() const { return m_rotation; }
     bool hasPill() const { return m_hasPill; }
     PillType pill() const { return m_pill; }  // hasPill()이 true일 때만 의미가 있다
     int pillCellIndex() const { return m_pillIndex; }

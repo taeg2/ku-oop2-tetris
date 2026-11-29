@@ -8,7 +8,6 @@ public:
     explicit PhotoProgress(EventBus& bus);
 
     void addLines(int count);
-    int pieces() const { return m_pieces; }
     int linesUntilNextPiece() const;
     bool isComplete() const;
     void reset();

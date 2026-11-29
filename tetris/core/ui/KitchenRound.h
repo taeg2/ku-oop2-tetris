@@ -4,7 +4,6 @@ using namespace std;
 
 class KitchenRound : public RoundScene {
 public:
-    const char* name() const override { return "Dinner"; }
     bool pillPanel() const override { return true; }
     void reset() override;
     void update(const PlayStateReader& g, int t) override;

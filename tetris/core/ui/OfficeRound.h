@@ -5,7 +5,6 @@ using namespace std;
 
 class OfficeRound : public RoundScene {
 public:
-    const char* name() const override { return "First Job"; }
     void reset() override;
     void update(const PlayStateReader& g, int t) override;
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;

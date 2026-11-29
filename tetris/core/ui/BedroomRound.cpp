@@ -690,7 +690,7 @@ bool BedroomRound::endingDone() const { return endT_ >= 0 && lastT_ - endT_ >= E
 void BedroomRound::reset() {
     started_ = false; lines_ = 0; clearT_ = -100; clearN_ = 1;
     eyeT_ = closT_ = chestT_ = endT_ = -1;
-    stains_.clear(); nextStainT_ = snatchT_ = -1;
+    stains_.clear(); snatchT_ = -1;
 }
 // 낚아채기 연출은 로직의 보스 기믹(안개)이 발동할 때만 일어난다
 void BedroomRound::onBossTriggered(int t) { if (chestT_ >= 0 && snatchT_ < 0 && endT_ < 0) { snatchT_ = t; snatchSrc_ = static_cast<int>(rnd() % 2); } }

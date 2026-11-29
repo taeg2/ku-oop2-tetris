@@ -16,12 +16,7 @@ public:
     void handle(Command k, int t);
     void update(int t);
     void draw(Frame& out, int t) const;
-    float kidX() const { return kx_; }
-    float kidY() const { return ky_; }
     int room() const { return room_; }
-    bool inDialog() const { return !lines_.empty(); }
-    bool freeToWalk() const { return (phase_ == FREE || phase_ == ALBUM_HUNT) && lines_.empty(); }
-    bool hasCandy() const { return phase_ >= WOBBLE; }
     int stage() const { return stage_; }
 private:
     // (첫 판) 노인이 약을 먹고 잠듦 -> 아이로 깨어남 -> 대화 -> 딸이 나감 -> 부엌에서 음식 -> (사탕이면 비틀거림) -> 서재 앨범 -> 페이드

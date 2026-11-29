@@ -26,7 +26,6 @@ inline const Look HERO_TUX{ {168, 92, 44}, {206, 128, 64}, {30, 30, 36}, {20, 20
 inline const Look HERO_HOME{ {168, 92, 44}, {206, 128, 64}, {120, 150, 110}, {90, 116, 84}, {70, 76, 96}, {52, 56, 74}, {250, 250, 246}, false, false, false, false, false, false };
 inline const Look HERO_OLD{ {200, 200, 206}, {236, 236, 240}, {150, 120, 96}, {116, 90, 72}, {90, 92, 104}, {68, 70, 80}, {250, 250, 246}, false, false, false, true, true, false };
 inline const Look BRIDE{ {120, 70, 46}, {160, 104, 70}, {252, 250, 246}, {222, 218, 214}, {252, 250, 246}, {222, 218, 214}, {250, 190, 210}, false, true, true, false, false, false };
-inline const Look WIFE{ {120, 70, 46}, {160, 104, 70}, {214, 120, 140}, {176, 90, 110}, {80, 84, 110}, {60, 62, 84}, {250, 250, 246}, false, true, true, false, false, false };
 inline const Look GIRL{ {120, 70, 46}, {160, 104, 70}, {250, 200, 90}, {214, 160, 60}, {230, 110, 130}, {190, 80, 100}, {250, 250, 246}, false, true, true, false, false, true };
 inline const Look DAUGHTER{ {120, 70, 46}, {160, 104, 70}, {110, 150, 200}, {80, 116, 166}, {60, 64, 84}, {44, 48, 64}, {250, 250, 246}, false, false, true, false, false, false };
 inline void recolor(Frame& tmp, int w, int h, uint8_t from, uint8_t to) { for (int j = 0; j < h; ++j) for (int i = 0; i < w; ++i) if (tmp.get(i, j) == from) tmp.set(i, j, to); }

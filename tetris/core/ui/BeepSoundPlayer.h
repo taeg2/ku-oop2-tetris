@@ -17,7 +17,6 @@ public:
     BeepSoundPlayer& operator=(const BeepSoundPlayer&) = delete;
 
     void play(SoundId id) override;
-    void play(int frequencyHz, int durationMs) override;
 
 private:
     class Note {

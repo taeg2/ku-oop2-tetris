@@ -50,10 +50,6 @@ void BeepSoundPlayer::play(SoundId id) {
     }
 }
 
-void BeepSoundPlayer::play(int frequencyHz, int durationMs) {
-    enqueue({frequencyHz, durationMs});
-}
-
 void BeepSoundPlayer::enqueue(Note note) {
     {
         lock_guard<mutex> lock(m_mutex);

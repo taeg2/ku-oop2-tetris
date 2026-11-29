@@ -12,7 +12,6 @@ using namespace std;
 class RoundScene {
 public:
     virtual ~RoundScene() = default;
-    virtual const char* name() const = 0;
     virtual int boardX() const { return 100; }
     virtual int boardY() const { return 60; }
     virtual int goal() const { return 10; }  // 그림 속 진행 칸 수. 실제 줄 수는 StageArtView가 이 값으로 늘려 준다

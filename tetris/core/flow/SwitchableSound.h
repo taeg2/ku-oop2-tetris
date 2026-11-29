@@ -8,7 +8,6 @@ public:
     explicit SwitchableSound(ISoundPlayer& target);
 
     void play(SoundId id) override;
-    void play(int frequencyHz, int durationMs) override;
 
     void setOn(bool on);
     bool isOn() const { return m_on; }

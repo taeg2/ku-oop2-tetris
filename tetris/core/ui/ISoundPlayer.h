@@ -10,6 +10,5 @@ enum class SoundId {
 class ISoundPlayer {
 public:
     virtual ~ISoundPlayer() = default;
-    virtual void play(SoundId id) = 0;                   // 정해진 효과음
-    virtual void play(int frequencyHz, int durationMs) = 0;  // 음 하나
+    virtual void play(SoundId id) = 0;  // 정해진 효과음
 };

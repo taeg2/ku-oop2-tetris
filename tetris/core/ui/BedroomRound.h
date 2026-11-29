@@ -4,7 +4,6 @@ using namespace std;
 
 class BedroomRound : public RoundScene {
 public:
-    const char* name() const override { return "Bedtime"; }
     bool pillPanel() const override { return true; }
     int goal() const override { return 20; }
     int boardX() const override { return 96; }
@@ -33,7 +32,7 @@ private:
     int start_ = 0, lastT_ = 0, lines_ = 0, clearT_ = -100, clearN_ = 1;
     int eyeT_ = -1, closT_ = -1, chestT_ = -1, endT_ = -1;
     vector<Stain> stains_;
-    int nextStainT_ = -1, snatchT_ = -1, snatchSrc_ = 0;
+    int snatchT_ = -1, snatchSrc_ = 0;
     int pieceX_ = 0, pieceY_ = 0;
     unsigned rng_ = 12345;
     int f(int t) const { return t - start_; }

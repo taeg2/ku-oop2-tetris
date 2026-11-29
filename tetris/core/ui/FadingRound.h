@@ -7,7 +7,6 @@ using namespace std;
 // 2부(15줄): 거실 소파에 앉은 노인. 안개, TV 잡음, 흔들림이 오고, 마지막에 딸이 약과 물을 가져다주면 화면이 어두워지고 대화가 나온다
 class FadingRound : public RoundScene {
 public:
-    const char* name() const override { return "Today"; }
     int goal() const override { return 25; }
     void reset() override;
     void update(const PlayStateReader& g, int t) override;

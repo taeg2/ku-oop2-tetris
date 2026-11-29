@@ -10,7 +10,6 @@ public:
     BlackoutGimmick(int intervalMs, int durationMs, int areaWidth, int areaHeight);
 
     void onDeactivate(PlayContext& ctx) override;
-    string statusText() const override;
 
 protected:
     void trigger(PlayContext& ctx) override;

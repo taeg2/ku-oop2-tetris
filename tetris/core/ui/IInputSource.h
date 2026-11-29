@@ -1,8 +1,8 @@
 #pragma once
-#include "ui/Command.h"
+#include "common/Command.h"
 
-// 입력 장치 인터페이스. 게임은 이 인터페이스에만 의존하므로 Windows 키보드, Mac 키보드,
-// 테스트용 입력을 바꿔 끼울 수 있다. 쿼리(hasCommand, peekCommand)와 커맨드(update, popCommand)를 나눴다.
+// 입력 장치 인터페이스. 게임은 이 인터페이스에만 의존하므로 Windows 키보드와 Mac 키보드를
+// 바꿔 끼울 수 있다. 쿼리(hasCommand, peekCommand)와 커맨드(update, popCommand)를 나눴다.
 class IInputSource {
 public:
     virtual ~IInputSource() = default;

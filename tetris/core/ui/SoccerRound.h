@@ -5,7 +5,6 @@ using namespace std;
 
 class SoccerRound : public RoundScene {
 public:
-    const char* name() const override { return "Soccer"; }
     void reset() override;
     void update(const PlayStateReader& g, int t) override;
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;
@@ -22,7 +21,7 @@ private:
     static const int PASS_LEN = 10, SHOT_LEN = 9, BOUNCE_LEN = 10, BLOCK_LEN = SHOT_LEN + BOUNCE_LEN, CHEER = 14, PAN_UP = 30, LAPSE = 52, PAN_DOWN = 140, HOLD = 164, END = 240;
     deque<Ev> queue_;
     Ev cur_{ PASS, 0 };
-    int curT_ = -1, holder_ = 0, shooter_ = 0, passes_ = 0, saves_ = 0, last_ = 0, goalT_ = -1, dropT_ = -100, dropY_ = 0;
+    int curT_ = -1, holder_ = 0, shooter_ = 0, last_ = 0, goalT_ = -1, dropT_ = -100, dropY_ = 0;
     bool drop_ = false, armed_ = false;
     void start(int t);
     void track(const PlayStateReader& g, int t);

@@ -42,13 +42,3 @@ bool ShapeShiftGimmick::findPlacement(const Board& board, const Tetromino& morph
     result = morphed.moved(*found);
     return true;
 }
-
-string ShapeShiftGimmick::statusText() const {
-    if (m_pending) {
-        return "다음 블록 뒤바뀜";
-    }
-    if (isWarning()) {
-        return "곧 블록이 뒤바뀜!";
-    }
-    return "뒤바뀜까지 " + to_string(secondsLeft(remainingMs())) + "초";
-}

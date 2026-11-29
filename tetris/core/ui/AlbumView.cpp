@@ -28,13 +28,13 @@ AlbumView::AlbumView(Point origin) : View(origin) {
     m_previews.push_back(make_unique<NurseryRound>());
     m_previews.push_back(make_unique<FadingRound>());
 }
-void AlbumView::open(int stage, int clearedRound) {
+void AlbumView::open(int stage, const vector<bool>& remembered, int clearedRound) {
     m_album.setStage(stage);
-    m_album.open(clearedRound, m_t);
+    m_album.open(remembered, clearedRound, m_t);
     m_pick = -1;
     m_stageFinished = false;
 }
-int AlbumView::takePick() { int p = m_pick; m_pick = -1; return p; }
+void AlbumView::clearPick() { m_pick = -1; }
 void AlbumView::handle(Command command) {
     if (!m_album.isOpen() || m_album.flipping()) return;
     switch (command) {

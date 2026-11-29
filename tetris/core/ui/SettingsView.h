@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "ui/Command.h"
+#include "common/Command.h"
 #include "ui/PixelArt.h"
 #include "ui/SixelEncoder.h"
 #include "ui/View.h"
@@ -20,8 +20,8 @@ public:
     bool isOpen() const { return m_open; }
     bool soundOn() const { return m_sound; }
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     bool m_open = false, m_sound = true;
     int m_t = 0, m_accMs = 0, m_flipT = -100;
     vector<RGB> m_background;

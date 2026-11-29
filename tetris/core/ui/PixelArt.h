@@ -61,9 +61,6 @@ public:
                 if ((x * x) * (ry * ry) + (y * y) * (rx * rx) <= (rx * rx) * (ry * ry)) set(cx + x, cy + y, c);
     }
     void disc(int cx, int cy, int r, uint8_t c) { ellipse(cx, cy, r, r, c); }
-    void dither(int x, int y, int w, int h, uint8_t a, uint8_t b) {
-        for (int j = y; j < y + h; ++j) for (int i = x; i < x + w; ++i) set(i, j, ((i + j) & 1) ? a : b);
-    }
     void poly(const vector<pair<int,int>>& p, uint8_t c) {
         if (p.size() < 3) return;
         int y0 = H, y1 = 0;
@@ -115,9 +112,9 @@ public:
     int w = 0, h = 0;
     RGB key[128];
     bool has[128];
-    const char* name;
+    // nm: 그림 이름. 도트 줄 길이나 색 키가 틀리면 오류 메시지에 쓴다
     Sprite(const char* nm, initializer_list<const char*> r, initializer_list<pair<char, RGB>> keys) : Sprite(nm, vector<string>(r.begin(), r.end()), vector<pair<char, RGB>>(keys.begin(), keys.end())) {}
-    Sprite(const char* nm, const vector<string>& r, const vector<pair<char, RGB>>& keys) : name(nm) {
+    Sprite(const char* nm, const vector<string>& r, const vector<pair<char, RGB>>& keys) {
         rows = r;
         h = static_cast<int>(rows.size());
         w = h ? static_cast<int>(rows[0].size()) : 0;

@@ -78,16 +78,3 @@ Tetromino Tetromino::withPill(PillType pill, int cellIndex) const {
     copy.m_pillIndex = cellIndex % kCellCount;
     return copy;
 }
-
-Color Tetromino::colorOf(TetrominoType type) {
-    switch (type) {
-        case TetrominoType::I: return Color::Cyan;
-        case TetrominoType::O: return Color::Yellow;
-        case TetrominoType::T: return Color::Magenta;
-        case TetrominoType::J: return Color::Blue;
-        case TetrominoType::L: return Color::DarkYellow;
-        case TetrominoType::S: return Color::Green;
-        case TetrominoType::Z: return Color::Red;
-    }
-    return Color::Gray;
-}

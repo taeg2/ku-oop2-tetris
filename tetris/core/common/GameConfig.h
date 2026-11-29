@@ -13,7 +13,6 @@ const int kMaxFrameDeltaMs = 100;
 const int kLinesPerPiece = 3;
 const int kPhotoPieces = 4;
 const int kBossAppearPieces = 2;
-const int kStageCount = 3;
 
 // 낙하 속도: 간격 = 시작 간격 x kSpeedUpFactor^단계 (조각 하나마다 1단계)
 const double kSpeedUpFactor = 0.8;
@@ -42,10 +41,7 @@ const int kForgetWarningMs = 2500;
 const int kForgetCellCount = 3;
 
 // 연출 시간
-const int kStageIntroMs = 2200;
-const int kStageCompleteMs = 2200;
 const int kStageFailMs = 1400;
-const int kTypingCharsPerSecond = 28;
 const int kFinalAlbumMs = 5000;  // 마지막 앨범을 보여 준 뒤 엔딩으로 넘어가기까지
 
 }  // namespace config

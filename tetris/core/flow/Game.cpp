@@ -11,9 +11,8 @@ Game::Game(ITerminal& terminal, IInputSource& input, ISoundPlayer& sound)
       m_console(terminal, config::kScreenWidth, config::kScreenHeight),
       m_input(input),
       m_sound(sound),
-      m_album(config::kStageCount),
       m_story(m_catalog, m_sound, m_rng),
-      m_services{m_sound, m_album, m_story, m_catalog, m_rng, m_scenes} {}
+      m_services{m_sound, m_story, m_catalog, m_rng, m_scenes} {}
 
 void Game::run() {
     try {

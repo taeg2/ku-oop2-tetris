@@ -29,10 +29,3 @@ void ForgetGimmick::onDeactivate(PlayContext& ctx) {
     ctx.board.setMarked(false);
     m_targets.clear();
 }
-
-string ForgetGimmick::statusText() const {
-    if (isWarning() && !m_targets.empty()) {
-        return "깜빡이는 칸 소멸!";
-    }
-    return "다음 망각까지 " + to_string(secondsLeft(remainingMs())) + "초";
-}

@@ -65,9 +65,9 @@ static const Sprite STUDENT_BACK("student from behind", {
 "BBBBbBBBBbBBBBBbBBBB",
 "BBBBbBBBBbBBBBBbBBBB",
 }, { {'H', {168, 92, 44}}, {'h', {206, 128, 64}}, {'S', {246, 204, 164}}, {'s', {214, 164, 128}}, {'B', {44, 56, 96}}, {'b', {30, 38, 70}}, {'W', {244, 244, 240}} });
-void ClassroomRound::reset() { lines_ = 0; clearT_ = -100; shown_ = -1; prev_ = -1; swapT_ = -100; bagT_ = -100; bag_ = false; give_ = false; used_ = false; saw_ = false; gifts_ = 0; gift_ = 0; endT_ = -1; last_ = 0; }
+void ClassroomRound::reset() { lines_ = 0; clearT_ = -100; shown_ = -1; prev_ = -1; swapT_ = -100; bagT_ = -100; bag_ = false; used_ = false; saw_ = false; gifts_ = 0; gift_ = 0; endT_ = -1; last_ = 0; }
 void ClassroomRound::onLinesCleared(const vector<int>&, int totalLines, int t) {
-    if (totalLines / 3 > lines_ / 3 && totalLines < 10) { bag_ = true; bagT_ = t; give_ = true; used_ = false; saw_ = false; gift_ = gifts_ % 2 == 0 ? 0 : 1; ++gifts_; }
+    if (totalLines / 3 > lines_ / 3 && totalLines < 10) { bag_ = true; bagT_ = t; used_ = false; saw_ = false; gift_ = gifts_ % 2 == 0 ? 0 : 1; ++gifts_; }
     lines_ = totalLines; clearT_ = t;
     if (totalLines >= 10 && endT_ < 0) endT_ = t + 4;
 }

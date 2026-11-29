@@ -5,7 +5,6 @@ using namespace std;
 
 class NurseryRound : public RoundScene {
 public:
-    const char* name() const override { return "Our Baby"; }
     void reset() override;
     void update(const PlayStateReader& g, int t) override;
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;

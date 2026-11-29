@@ -4,7 +4,6 @@
 #include "flow/GameOverScene.h"
 #include "flow/PrologueScene.h"
 #include "flow/StoryArt.h"
-#include "stage/Album.h"
 using namespace std;
 
 PlayScene::PlayScene(GameServices& services, int stageIndex) : Scene(services), m_stageIndex(stageIndex) {
@@ -67,9 +66,7 @@ void PlayScene::handleMenu(Command command) {
             break;
         case MenuView::Choice::MemoryBook:
             menu.clearChoice();
-            // 지금 하는 칸을 넘기면 MemoryBookView의 회색 사진 그리기(state 1)가 배열 범위를 넘어 쓴다.
-            //     ui 쪽에서 고칠 때까지 -1(없음)을 넘긴다.
-            story.book().open(story.remembered(), -1, art().frame());
+            story.book().open(story.remembered(), story.currentSlot(), art().frame());
             setPhase(Phase::MemoryBook);
             break;
         case MenuView::Choice::Settings:
@@ -120,9 +117,6 @@ void PlayScene::updatePlaying(int dtMs) {
     if (story.roundEndPending()) {
         // 라운드 끝 연출까지 끝났다. 찾은 기억을 앨범에 붙이러 간다.
         story.clearRoundEnd();
-        if (session().isCleared()) {
-            m_services.album.add(session().config().photo);
-        }
         changeTo(make_unique<AlbumScene>(m_services, m_stageIndex, story.lastClearedRound()));
         return;
     }

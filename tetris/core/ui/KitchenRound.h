@@ -4,13 +4,11 @@ using namespace std;
 
 class KitchenRound : public RoundScene {
 public:
-    const char* name() const override { return "Dinner"; }
     bool pillPanel() const override { return true; }
     void reset() override;
     void update(const PlayStateReader& g, int t) override;
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;
     bool endingDone() const override { return endStart_ >= 0 && endFrame_ >= FADE0 + 12; }
-    void specialEvent(int t);
 protected:
     void drawBackground(Frame& f, const PlayStateReader& g, int t) override;
     void drawForeground(Frame& f, const PlayStateReader& g, int t) override;

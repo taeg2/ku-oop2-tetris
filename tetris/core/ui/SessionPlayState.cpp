@@ -25,12 +25,7 @@ PlayStateReader::Cells SessionPlayState::toCells(const Tetromino::Cells& cells) 
 }
 int SessionPlayState::at(int x, int y) const {
     const Cell& cell = m_session.board().cellAt(Point{x, y});
-    if (!cell.isFilled()) return -1;
-    for (int t = 0; t < kTetrominoTypeCount; ++t) {
-        TetrominoType type = static_cast<TetrominoType>(t);
-        if (Tetromino::colorOf(type) == cell.color()) return toArtType(type);
-    }
-    return 7;
+    return cell.isFilled() ? toArtType(cell.type()) : -1;
 }
 int SessionPlayState::current() const { return toArtType(m_session.current().type()); }
 PlayStateReader::Cells SessionPlayState::pieceCells() const { return toCells(m_session.current().cells()); }

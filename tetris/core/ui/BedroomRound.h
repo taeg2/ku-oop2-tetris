@@ -4,7 +4,6 @@ using namespace std;
 
 class BedroomRound : public RoundScene {
 public:
-    const char* name() const override { return "Bedtime"; }
     bool pillPanel() const override { return true; }
     int goal() const override { return 20; }
     int boardX() const override { return 96; }
@@ -15,13 +14,12 @@ public:
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;
     bool endingDone() const override;
     bool playing(int t) const override { return started_ && t - start_ >= PLAY0 && (endT_ < 0 || t < endT_); }
-    bool swapLeftRight() const;
-    void specialEvent(int t);
+    void onBossTriggered(int t) override;
 protected:
     void drawBackground(Frame& f, const PlayStateReader& g, int t) override;
     void drawForeground(Frame& f, const PlayStateReader& g, int t) override;
     void drawNext(Frame&, int, int) override {}
-    void drawHud(Frame& f, int lines, int t) override;
+    void drawHud(Frame&, int, int) override {}
     void drawEffects(Frame& f, const PlayStateReader& g, int t) override;
 private:
     static const int MOM_TALK0 = 6, MOM_TALK1 = 30, MOM_LEAVE = 32, DOOR_SHUT = 38, L0 = 62, B0 = 72, BOOK_FLY0 = 80, BOOK_FLY1 = 96;
@@ -34,7 +32,7 @@ private:
     int start_ = 0, lastT_ = 0, lines_ = 0, clearT_ = -100, clearN_ = 1;
     int eyeT_ = -1, closT_ = -1, chestT_ = -1, endT_ = -1;
     vector<Stain> stains_;
-    int nextStainT_ = -1, snatchT_ = -1, nextSnatchT_ = -1, snatchSrc_ = 0;
+    int snatchT_ = -1, snatchSrc_ = 0;
     int pieceX_ = 0, pieceY_ = 0;
     unsigned rng_ = 12345;
     int f(int t) const { return t - start_; }

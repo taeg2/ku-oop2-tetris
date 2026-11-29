@@ -135,7 +135,7 @@ static void ball(Frame& f, int x, int y, int h, int t) {
     int r = (t / 2) % 2;
     f.set(x - 1 + r, by - 1, C(OL)); f.set(x + 1 - r, by + 1, C(OL)); f.set(x - 2, by + 1 - r, C(OL)); f.set(x + 2, by - 2 + r, C(80, 80, 90));
 }
-void SoccerRound::reset() { queue_.clear(); curT_ = -1; holder_ = 0; shooter_ = 0; passes_ = 0; saves_ = 0; last_ = 0; goalT_ = -1; drop_ = false; armed_ = false; dropT_ = -100; lines_ = 0; }
+void SoccerRound::reset() { queue_.clear(); curT_ = -1; holder_ = 0; shooter_ = 0; last_ = 0; goalT_ = -1; drop_ = false; armed_ = false; dropT_ = -100; lines_ = 0; }
 void SoccerRound::onLinesCleared(const vector<int>&, int totalLines, int) {
     for (int l = lines_ + 1; l <= min(totalLines, 10); ++l) {
         if (l == 10) queue_.push_back({ GOAL, l });
@@ -157,8 +157,8 @@ void SoccerRound::update(const PlayStateReader& g, int t) {
     if (curT_ >= 0) {
         int a = t - curT_, len = cur_.k == PASS ? PASS_LEN : cur_.k == BLOCK ? BLOCK_LEN : 999;
         if (a >= len) {
-            if (cur_.k == PASS) { holder_ = 1 - holder_; ++passes_; }
-            else if (cur_.k == BLOCK) { holder_ = 1 - shooter_; ++saves_; }
+            if (cur_.k == PASS) { holder_ = 1 - holder_; }
+            else if (cur_.k == BLOCK) { holder_ = 1 - shooter_; }
             curT_ = -1;
         }
     }

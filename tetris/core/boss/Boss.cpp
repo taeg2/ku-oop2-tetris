@@ -2,11 +2,9 @@
 #include "common/ConfigException.h"
 using namespace std;
 
-Boss::Boss(string name, string symptom, string entranceLine, unique_ptr<BossGimmick> gimmick)
-    : m_name(std::move(name)), m_symptom(std::move(symptom)), m_entranceLine(std::move(entranceLine)),
-      m_gimmick(std::move(gimmick)) {
+Boss::Boss(unique_ptr<BossGimmick> gimmick) : m_gimmick(std::move(gimmick)) {
     if (!m_gimmick) {
-        throw ConfigException("보스 '" + m_name + "'에 기믹이 없습니다");
+        throw ConfigException("보스에 기믹이 없습니다");
     }
 }
 
@@ -38,8 +36,4 @@ void Boss::onPieceSpawn(PlayContext& ctx) {
     if (m_active) {
         m_gimmick->onPieceSpawn(ctx);
     }
-}
-
-string Boss::statusText() const {
-    return m_active ? m_gimmick->statusText() : "";
 }

@@ -4,7 +4,6 @@ using namespace std;
 
 class ClassroomRound : public RoundScene {
 public:
-    const char* name() const override { return "First Day"; }
     void reset() override;
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;
     void update(const PlayStateReader& g, int t) override;
@@ -24,7 +23,7 @@ private:
     void pose(int e, int& x, int& top, int& step, bool& back) const;
     void drawCarry(Frame& f, int t);
     int lines_ = 0, clearT_ = -100, shown_ = -1, prev_ = -1, swapT_ = -100, bagT_ = -100, piece_ = 0;
-    bool bag_ = false, give_ = false, used_ = false, saw_ = false;
+    bool bag_ = false, used_ = false, saw_ = false;
     int gifts_ = 0, gift_ = 0;
     void drawWindow(Frame& f, int t);
     void drawBlackboard(Frame& f);

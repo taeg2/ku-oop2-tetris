@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include "ui/Command.h"
+#include "common/Command.h"
 #include "ui/PixelArt.h"
 #include "ui/SixelEncoder.h"
 #include "ui/View.h"
@@ -17,11 +17,11 @@ public:
     void update(int dtMs) override;
     void draw(Console& console) const override;
     bool isOpen() const { return m_open; }
-    bool hasChoice() const { return m_choice != Choice::None; }
-    Choice takeChoice();
+    Choice choice() const { return m_choice; }
+    void clearChoice();
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     bool m_open = false;
     int m_t = 0;
     int m_accMs = 0;

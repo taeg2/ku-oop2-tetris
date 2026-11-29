@@ -11,7 +11,6 @@ public:
     BlockGenerator(mt19937& rng, int pillChancePercent);
 
     const Tetromino& nextPiece() const;  // 다음에 나올 블록
-    TetrominoType previewType() const;   // 그다음 블록 (미리보기 상자용)
     void advance();                      // 다음 블록을 꺼낸다
     void reset();
 

@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 #include "ui/AlbumScreen.h"
-#include "ui/Command.h"
+#include "common/Command.h"
 #include "ui/EmptyPlayState.h"
 #include "ui/RoundScene.h"
 #include "ui/SixelEncoder.h"
@@ -17,17 +17,17 @@ public:
     inline static const int kScale = 2;
     inline static const int kFrameMs = 100;
     explicit AlbumView(Point origin);
-    void open(int stage, int clearedRound);  // clearedRound: 방금 깬 라운드 번호, 처음 열 때는 -1
+    void open(int stage, const vector<bool>& remembered, int clearedRound);  // remembered: 12칸 진행, clearedRound: 방금 깬 칸(0~3), 처음 열 때는 -1
     void handle(Command command);
     void update(int dtMs) override;
     void draw(Console& console) const override;
     bool isOpen() const { return m_album.isOpen(); }
     bool hasPick() const { return m_pick >= 0; }
-    int takePick();  // 고른 라운드 번호(stage * 4 + 칸)를 돌려주고 비운다
+    void clearPick();  // 고른 것을 처리했다고 표시한다 (앨범은 다음 라운드 칸만 고르게 한다)
     bool stageFinished() const { return m_stageFinished; }
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     AlbumScreen m_album;
     vector<unique_ptr<RoundScene>> m_previews;
     EmptyPlayState m_empty;

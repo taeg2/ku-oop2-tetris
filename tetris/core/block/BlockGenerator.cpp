@@ -38,14 +38,10 @@ const Tetromino& BlockGenerator::nextPiece() const {
     return m_queue.front();
 }
 
-TetrominoType BlockGenerator::previewType() const {
-    return m_queue.at(1).type();
-}
-
 void BlockGenerator::advance() {
     m_queue.pop_front();
     if (m_queue.size() < 2) {
-        refillBag();  // 항상 2개 이상 남겨 둔다 (nextPiece + previewType)
+        refillBag();  // 항상 2개 이상 남겨 두어 nextPiece()가 비지 않게 한다
     }
 }
 

@@ -6,9 +6,9 @@
 | 담당 | 사람 (GitHub) | 파일 (`tetris/core/` 기준) |
 |---|---|---|
 | A. 테트리스 코어 | 임한비 (lhb6442@naver.com) | `block/*`, `board/*`, `medicine/PillType.h`, `common/Point.*`, `common/Rect.*`, `common/Color.h` |
-| B. 화면·입력 | 쏙 (msa41755@gmail.com) | `ui/*` (터미널, 키보드 입력, 사운드, View 계열, PhotoPainter), `common/TextUtil.*` |
+| B. 화면·입력 | 쏙 (msa41755@gmail.com) | `ui/*` (터미널, 키보드 입력, 사운드, View 계열, 라운드 그림), `common/TextUtil.*`, `common/Command.h`, `common/ISoundPlayer.*` |
 | C. 스테이지·성장·보스 | 이태경 (taeg2) | `stage/*`, `boss/*`, `medicine/*` (PillType.h 제외), `play/SpeedController.*`, `play/PlayContext.h` |
-| D. 연출·흐름·통합 | 조은서 (taskcho123) | `flow/*`, `main.cpp`, `play/StageSession.*`, `play/EventBus.*`, `play/GameEvent.h`, `play/IGameEventListener.*`, `play/SoundCueListener.*`, `common/GameConfig.h`, `common/*Exception.*`, `tests/*` |
+| D. 연출·흐름·통합 | 조은서 (taskcho123) | `flow/*`, `main.cpp`, `play/StageSession.*`, `play/EventBus.*`, `play/GameEvent.h`, `play/IGameEventListener.*`, `play/SoundCueListener.*`, `common/GameConfig.h`, `common/*Exception.*` |
 | 공용 | 모두 합의 | `CMakeLists.txt`, `.gitignore`, `README.md`, `CLAUDE.md`, `docs/*` (다이어그램 포함) |
 
 ### 수정 규칙
@@ -40,7 +40,7 @@
 - 다이어그램(`docs/class_diagram.drawio`)의 묶음 = 폴더. 코드를 바꾸면 다이어그램도 같이 고친다.
 
 ## 설계 규칙
-- **OCP**: 새 보스 기믹은 `PeriodicGimmick`을 상속하고 `StageCatalog`에 등록한다. 새 약은 `Pill`을 상속하고 `Pill::create`에 등록한다. 새 장면은 `Scene`이나 `NarrativeScene`을 상속하고, 새 화면 요소는 `View`를 상속한다.
+- **OCP**: 새 보스 기믹은 `PeriodicGimmick`을 상속하고 `StageCatalog`에 등록한다. 새 약은 `Pill`을 상속하고 `Pill::create`에 등록한다. 새 장면은 `Scene`을 상속하고, 새 화면 요소는 `View`를, 새 라운드 그림은 `RoundScene`을 상속한다.
 - **DIP**: OS에 따라 다른 것(터미널, 키보드, 사운드)은 인터페이스(`ITerminal`, `IInputSource`, `ISoundPlayer`)로 받는다. 구체 객체는 `main.cpp`에서만 만든다.
 - **Windows 전용 코드**는 `ui/Windows*.cpp`, `ui/BeepSoundPlayer.cpp`에만 두고, 파일 전체를 `#ifdef _WIN32`로 감싼다. Mac/Linux 전용 코드는 `ui/PosixKeyboardInput.cpp`에만 둔다.
 - **CQS**: 쿼리는 `const`로 값만 돌려주고, 커맨드는 `void`로 상태만 바꾼다.
@@ -63,4 +63,4 @@
 - 수치는 `common/GameConfig.h`에, 화면 배치는 그 안의 `layout`에 둔다.
 
 ## 검증
-- 커밋하기 전에 `cmake --build build`가 경고 없이 끝나는지, `bash tests/run_test.sh`가 통과하는지 확인한다.
+- 커밋하기 전에 `cmake --build build`가 경고 없이 끝나는지, 직접 실행해서 3스테이지를 끝까지 플레이할 수 있는지 확인한다.

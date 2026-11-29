@@ -11,7 +11,6 @@ public:
     ForgetGimmick(int intervalMs, int warningMs, int cellsPerTrigger);
 
     void onDeactivate(PlayContext& ctx) override;
-    string statusText() const override;
 
 protected:
     void onWarning(PlayContext& ctx) override;

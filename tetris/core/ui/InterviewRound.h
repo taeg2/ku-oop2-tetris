@@ -5,7 +5,6 @@ using namespace std;
 
 class InterviewRound : public RoundScene {
 public:
-    const char* name() const override { return "Interview"; }
     int goal() const override { return 20; }
     void reset() override;
     void update(const PlayStateReader& g, int t) override;

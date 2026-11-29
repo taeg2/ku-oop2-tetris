@@ -3,7 +3,7 @@
 #include "ui/PlayStateReader.h"
 using namespace std;
 
-// StageSession을 읽기만 해서 PlayStateReader로 보여 주는 어댑터. 블록 색을 그림용 블록 종류로 바꾼다
+// StageSession을 읽기만 해서 PlayStateReader로 보여 주는 어댑터. 블록 종류를 그림용 번호(0~6)로 바꾼다
 class SessionPlayState : public PlayStateReader {
 public:
     explicit SessionPlayState(const StageSession& session);

@@ -14,11 +14,10 @@ public:
     void reset(int baseIntervalMs);
 
     int dropIntervalMs() const;
-    int level() const { return m_level; }
-    bool isSlowed() const { return m_slowLeftMs > 0; }
-    int slowLeftMs() const { return m_slowLeftMs; }
 
 private:
+    bool isSlowed() const { return m_slowLeftMs > 0; }
+
     int m_baseMs;
     int m_level = 0;
     double m_slowFactor = 1.0;

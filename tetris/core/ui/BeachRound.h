@@ -4,7 +4,6 @@ using namespace std;
 
 class BeachRound : public RoundScene {
 public:
-    const char* name() const override { return "Sand Castles"; }
     bool pillPanel() const override { return true; }
     int boardX() const override { return 380; }
     int boardY() const override { return 62; }
@@ -12,7 +11,6 @@ public:
     void update(const PlayStateReader& g, int t) override;
     void onLinesCleared(const vector<int>& rows, int totalLines, int t) override;
     bool endingDone() const override { return goneT_ >= 0 && lastT_ >= goneT_ + 4 + 52 + 10; }
-    void specialEvent(int t);
 protected:
     void drawBackground(Frame& f, const PlayStateReader& g, int t) override;
     void drawBoardFrame(Frame& f, int t) override;

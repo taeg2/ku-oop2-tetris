@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include "ui/Command.h"
+#include "common/Command.h"
 #include "ui/PixelArt.h"
 #include "ui/SixelEncoder.h"
 #include "ui/View.h"
@@ -18,8 +18,8 @@ public:
     void draw(Console& console) const override;
     bool finished() const { return m_started >= 0 && m_t - m_started >= kEnd; }
     const Frame& frame() const { return m_frame; }
-    void render() const;
 private:
+    void render() const;
     inline static const int kClose = 24, kPut = 34, kEnter = 44, kWalk = 30, kAsk = 80, kAnswer = 104, kHug = 128, kFade = 150, kEnd = 186;
     int m_t = 0;
     int m_accMs = 0;

@@ -1,19 +1,18 @@
 #include "board/Cell.h"
 
-void Cell::fill(Color color) {
+void Cell::fill(TetrominoType type) {
     m_filled = true;
-    m_color = color;
+    m_type = type;
     m_hasPill = false;
 }
 
-void Cell::fill(Color color, PillType pill) {
-    fill(color);
+void Cell::fill(TetrominoType type, PillType pill) {
+    fill(type);
     m_hasPill = true;
     m_pill = pill;
 }
 
 void Cell::clear() {
     m_filled = false;
-    m_color = Color::Black;
     m_hasPill = false;
 }

@@ -13,7 +13,7 @@ This document lists **what ui has ready** and **what each owner still has to do*
   The old man takes his medicine on the living-room sofa and falls asleep -> wakes up as a child
   -> his daughter says "We're heading out for a bit" and leaves
   -> candy (medicine) in the kitchen -> album in the library
-[Album]    AlbumView.open(0, -1) -> pick a photo (round)
+[Album]    AlbumView.open(0, remembered, -1) -> pick the next round
 [Stage 1]  Lake / Kitchen / Beach / Bedroom (boss)       -> album -> PrologueView.start(1) (sandwich)
 [Stage 2]  Classroom / Soccer / Uni / Interview (boss)   -> album -> PrologueView.start(2) (burger)
 [Stage 3]  Office / Wedding / Nursery / Today (boss)     -> last album page
@@ -58,7 +58,7 @@ prologue.handle(command); prologue.update(dtMs); prologue.draw(console);
 if (prologue.finished()) { /* open the album */ }
 
 // Album
-album.open(stage, clearedRound); // first time: clearedRound = -1
+album.open(stage, remembered, clearedRound); // remembered: 12 bools from StoryArt, first time: clearedRound = -1
 if (album.hasPick()) { int round = album.takePick(); }   // stage * 4 + slot
 if (album.stageFinished()) { /* next house scene or the ending */ }
 
@@ -85,44 +85,21 @@ if (ending.finished()) { /* game over */ }
 
 ---
 
-## 3. What each teammate must do
+## 3. How the art follows the game logic
 
-### D. Joeunseo (scenes, flow, integration) — `flow/*`, `common/GameConfig.h`
+The rules live in the game logic. The art only reads them and never counts or decides anything on its own.
 
-The scenes in `flow/` do not use the ui Views yet. Connect them like this so the art shows up in the game.
+| What | Who owns it | How the art reads it |
+|---|---|---|
+| Lines cleared in the current round | `PhotoProgress` | `StageArtView` reads `linesUntilNextPiece()` on `LinesCleared` and scales it to the round's `goal()` steps (3 real lines per round, `config::kLinesPerPiece`) |
+| Which round is being played | `StoryArt::currentSlot()` | `StoryArt` calls `StageArtView::showRound(slot)`; the art never moves to the next round by itself |
+| Round end | `PieceFilled` event | the round plays its ending; when `endingDone()` is true, `wantsPause()` turns false and the scene opens the album |
+| Boss effects | `Boss` and its gimmick (from photo 2/4) | fog and erase warnings come from `Board::isHidden()` / `isMarked()` through `BoardOverlay`; `BossTriggered` calls `RoundScene::onBossTriggered()` (Bedroom: the snatch) |
+| Cleared rounds | `StoryArt::remembered()` | `AlbumView::open()` and `MemoryBookView::open()` receive it; the album lets you pick only the next round |
+| Pills | `Inventory` | `PlayStateReader::pillCount()` |
 
-1. `PrologueScene` -> use `PrologueView`. The game starts with `start(0)` (the old-man opening is already inside it; there is no separate opening to connect).
-2. `AlbumScene` -> use `AlbumView`. Pass the round picked with `takePick()` to the play scene.
-3. `PlayScene` -> use `StageArtView`. Subscribe it with `session.subscribe(art)` and stop the falling block while `wantsPause()` is true.
-4. When a stage ends (`album.stageFinished()`), open `PrologueView.start(1)`; after Stage 2, open `start(2)`.
-5. After the Stage 3 album, show `EndingView` instead of the current text ending (`EndingScene`).
-6. Set the per-round line counts in `GameConfig.h` to match the table in section 2 (right now every round uses `kLinesPerPiece = 3`).
-7. Menu: in `PlayScene`'s `Paused` phase, show `MenuView` instead of the current pause text and act on `choice()` (see the example in section 2). Esc on the menu means RESUME.
-8. Settings: keep one `soundOn` value for the whole game. When `SettingsView` closes, swap the sound player between `BeepSoundPlayer` and `MuteSoundPlayer` (both already exist; the concrete objects are made in `main.cpp`).
-9. Memory Book: keep which of the 12 rounds are cleared for the whole run (the album already tracks the same thing) and pass it to `MemoryBookView::open()` together with the round being played.
+Art-only story beats (Bedroom eyes and chest, Interview questions, Today's bills, deadline and years going by) stay as they are, but nothing in the art may look like a rule the game does not have.
 
-### C. Taegyeong Lee (stages, growth, bosses) — `stage/*`, `boss/*`, `medicine/*`
+### Still to do (shared)
 
-The art acts as if the rules below exist, but **the real board does not change yet**. These rules need to be made.
-
-1. **Bosses appear only in round 4 of each stage**: Bedroom (Stage 1), Interview (Stage 2), Today (Stage 3). Register them in `StageCatalog` that way.
-2. Interview (Stage 2 boss): odd-shaped blocks (`ShapeShiftGimmick`), ending with the screen turning white.
-3. Today (Stage 3 boss), part 1, busy adult life (10 lines):
-   - Lines 2, 5, 8: **Bills** — clear the bottom 2 rows with no points; the rows above drop down (`Board::clearRow()` twice).
-   - Lines 1, 7, 10: **Faster** — blocks fall faster (`SpeedController`). Shredded paper piles up as 1x1 blocks; right now this is only drawn, so pieces pass through it. To make them real 1x1 blocks, use a single-cell function from A.
-   - Line 4: **Deadline**; lines 3, 6, 9: **Years go by** (art only, no rule).
-4. Today, part 2, old man (15 lines):
-   - From line 4: **Forgetting** — stacked blocks disappear one by one and never come back (`Board::setHidden`, `ForgetGimmick`). Right now ui only hides them in the picture.
-   - Line 8: **Blur** (no rule needed if the art is enough).
-   - Line 12: **Static** — the board looks frozen but the block keeps falling (handled by the art, no rule).
-5. Pills: connect the pill counter in the art (`Stage2UI::pills`) to the counts in `Inventory`.
-
-### A. Hanbi Lim (Tetris core) — `block/*`, `board/*`
-
-1. (Only if C makes the 1x1 paper blocks real) `Board` needs a function that places a single cell, e.g. `void addCell(Point pos, TetrominoType type)`.
-2. Otherwise, ui needs no changes in the core.
-
-### Everyone — shared files
-
-1. Add the new classes to `docs/class_diagram.drawio` (in the `ui` group): the rounds `ClassroomRound`, `SoccerRound`, `UniRound`, `InterviewRound`, `OfficeRound`, `WeddingRound`, `NurseryRound`, `FadingRound` (inheriting `RoundScene`), and the views `EndingView`, `MenuView`, `SettingsView`, `MemoryBookView` (inheriting `View`), plus `LivingRoom`.
-2. It is a shared file, so open a PR and get everyone's approval.
+- `docs/class_diagram.drawio` does not have the ui classes yet: `RoundScene` and the 12 rounds, `StageArtView`, `AlbumView`, `AlbumScreen`, `PrologueView`, `EndingView`, `MenuView`, `SettingsView`, `MemoryBookView`, `GameOverView`, `SessionPlayState`, `EmptyPlayState`, and `StoryArt` in flow. It is a shared file, so open a PR and get everyone's approval.

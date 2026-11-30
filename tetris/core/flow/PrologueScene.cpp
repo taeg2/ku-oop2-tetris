@@ -18,6 +18,10 @@ void PrologueScene::handle(Command command) {
         quit();
         return;
     }
+    if (command == Command::Pause) {
+        skipStory();
+        return;
+    }
     m_services.story.house().handle(command);
 }
 
@@ -27,6 +31,12 @@ void PrologueScene::update(int dtMs) {
     if (house.finished()) {
         changeTo(make_unique<AlbumScene>(m_services, m_stageIndex, AlbumScene::kNoRoundCleared));
     }
+}
+
+void PrologueScene::skipStory() {
+    // ESC: 집 이야기(오프닝, 스테이지 사이 장면)를 건너뛰고 바로 앨범을 연다. 앨범에서 칸을 고르면 게임이 시작된다.
+    m_services.sound.play(SoundId::Select);
+    changeTo(make_unique<AlbumScene>(m_services, m_stageIndex, AlbumScene::kNoRoundCleared));
 }
 
 void PrologueScene::render(Console& console) const {

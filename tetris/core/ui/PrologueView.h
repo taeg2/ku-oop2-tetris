@@ -21,6 +21,7 @@ public:
     const Frame& frame() const { return m_frame; }
 private:
     void render() const;
+    void drawSkipButton() const;  // ESC를 누르면 이야기를 건너뛴다는 버튼
     HouseScene m_house;
     int m_t = 0;
     int m_accMs = 0;
